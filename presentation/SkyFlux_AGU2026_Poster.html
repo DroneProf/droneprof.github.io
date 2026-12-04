@@ -104,6 +104,24 @@
       margin: 0;
     }
 
+    @media print {
+
+      html,
+      body,
+      .poster-canvas {
+        width: 44in !important;
+        height: 44in !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -780,8 +798,14 @@
       </div>
 
       <h1 class="poster-title">
-        Vertical Profiling of Ozone, Nitrogen Dioxide, and Meteorology Across Shoreline and Agricultural Environments
+        Multi-Platform UAS and Wind LiDAR Observations of Ozone, Trace Gases, and Boundary-Layer Dynamics Across Cropland and
+        Coastal Lake-Breeze Regimes
       </h1>
+
+      <!-- <h1 class="poster-title">
+        Vertical Profiling of Ozone, Nitrogen Dioxide, and Meteorology Across Shoreline and Agricultural Environments
+      </h1> -->
+
       <div class="title-gold-rule"></div>
 
       <div class="authors-block">
@@ -834,7 +858,7 @@
               style="float: right; width: 44%; min-width: 280px; background-color: #FAF8F4; border-left: 4px solid #EBD99F; padding: 10px 12px; margin: 4px 0 12px 16px; border-radius: 4px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); box-sizing: border-box;">
               <div
                 style="font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.5px; color: #4a5568; margin-bottom: 4px; font-weight: bold; line-height: 1.2;">
-                Boundary-Layer Conservation [1]:
+                Boundary-Layer Scalar Conservation [1]:
               </div>
               <div style="font-size: 1.05em; padding: 4px 0; text-align: center;">
                 \(\frac{\partial c}{\partial t} + u_j \frac{\partial c}{\partial x_j} = -\frac{\partial \langle w'c'
@@ -1515,7 +1539,8 @@
             </div>
             <div class="figure-caption">
               <strong>Diurnal Boundary-Layer Structure (MICETRAP, 5 m Bins, Mean &plusmn; 1 SD):</strong>
-              7 autumnal soundings ordered by date and solar elevation capture diurnal evolution. Daytime flights (solar elev
+              7 autumnal soundings ordered by date and solar elevation capture diurnal evolution. Daytime flights (solar
+              elev
               &gt; 15&deg;) exhibit vertically well-mixed boundary layers, whereas nighttime soundings (solar elev &lt;
               0&deg;) resolve strong near-surface O<sub>3</sub> depletion and titration (up to 18.2 ppb difference from
               surface to 121 m AGL).
@@ -1531,12 +1556,12 @@
               Vertical Profiles Resolve O<sub>3</sub> fill in
             </div> -->
 
-            <!-- Side-by-Side Dual Image Grid -->
-            <!-- <div class="figure-pair-weighted"
+          <!-- Side-by-Side Dual Image Grid -->
+          <!-- <div class="figure-pair-weighted"
               style="display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; align-items: stretch;"> -->
 
-              <!-- Panel A -->
-              <!-- <div style="display: flex; flex-direction: column; gap: 6pt;">
+          <!-- Panel A -->
+          <!-- <div style="display: flex; flex-direction: column; gap: 6pt;">
                 <div
                   style="font-family: var(--font-display-cond); font-weight: 800; font-size: 15pt; color: var(--purdue-black); letter-spacing: 0.05em; text-transform: uppercase;">
                   <span style="color: var(--aged-gold); font-weight: 900;">(A)</span> MICETRAP Vertical Profile
@@ -1555,8 +1580,8 @@
                 </div>
               </div> -->
 
-              <!-- Panel B -->
-              <!-- <div style="display: flex; flex-direction: column; gap: 6pt;">
+          <!-- Panel B -->
+          <!-- <div style="display: flex; flex-direction: column; gap: 6pt;">
                 <div
                   style="font-family: var(--font-display-cond); font-weight: 800; font-size: 15pt; color: var(--purdue-black); letter-spacing: 0.05em; text-transform: uppercase;">
                   <span style="color: var(--aged-gold); font-weight: 900;">(B)</span> WiscoDISCO-26 Vertical Profile
@@ -1574,10 +1599,10 @@
                 </div>
               </div> -->
 
-            <!-- </div> -->
+          <!-- </div> -->
 
-            <!-- Consolidated Caption Block -->
-            <!-- <div class="figure-caption" style="margin-top: 6pt;">
+          <!-- Consolidated Caption Block -->
+          <!-- <div class="figure-caption" style="margin-top: 6pt;">
               <strong>Boundary-Layer Dynamics &amp; Chemical Evolution:</strong> High-resolution vertical soundings
               ($0.2\text{ m/s}$ ascent rate, binned to $5\text{ m}$ intervals) tracking coupled ozone and
               thermodynamic state across consecutive sorties on November 10, 2026. <strong>(A)</strong> Early morning
@@ -1602,7 +1627,8 @@
               <div style="display: flex; flex-direction: column; gap: 10pt;">
                 <div
                   style="font-family: var(--font-display-cond); font-weight: 800; font-size: 15pt; color: var(--purdue-black); letter-spacing: 0.05em; text-transform: uppercase;">
-                  <span style="color: var(--aged-gold); font-weight: 900;">(A)</span> Vertical O<sub>3</sub> &amp; &theta; Profile (2026-11-08)
+                  <span style="color: var(--aged-gold); font-weight: 900;">(A)</span> Vertical O<sub>3</sub> &amp;
+                  &theta; Profile (2026-11-08)
                 </div>
                 <div class="figure-img-wrap"
                   style="height: 4.4in; background: #FFFFFF; border: 1px solid var(--steam-gray); border-radius: 4px;">
@@ -1621,7 +1647,8 @@
               <div style="display: flex; flex-direction: column; gap: 10pt;">
                 <div
                   style="font-family: var(--font-display-cond); font-weight: 800; font-size: 15pt; color: var(--purdue-black); letter-spacing: 0.05em; text-transform: uppercase;">
-                  <span style="color: var(--aged-gold); font-weight: 900;">(B)</span> 3D Gate-Height Wind Vectors &amp; O<sub>3</sub> (2026-11-08)
+                  <span style="color: var(--aged-gold); font-weight: 900;">(B)</span> 3D Gate-Height Wind Vectors &amp;
+                  O<sub>3</sub> (2026-11-08)
                 </div>
                 <div class="figure-img-wrap"
                   style="height: 4.4in; background: #FFFFFF; border: 1px solid var(--steam-gray); border-radius: 4px;">
@@ -1640,14 +1667,18 @@
 
             <!-- Consolidated Caption Block -->
             <div class="figure-caption" style="margin-top: 6pt;">
-  <strong>Subsidence &amp; Residual-Layer O<sub>3</sub> Accumulation:</strong> Combined MICETRAP observations resolve how localized boundary-layer dynamics prevent ozone mixing. 
-  <strong>(A) UAS Profiles</strong> capture a thermally decoupled boundary layer capping near-surface O<sub>3</sub> depletion. 
-  <strong>(B) ZX300 LiDAR Wind Vectors</strong> reveal gentle downward subsidence, forcing O<sub>3</sub>-rich air to pool and accumulate in the residual layer aloft rather than mixing down to the canopy interface.
-</div>
+              <strong>Subsidence &amp; Residual-Layer O<sub>3</sub> Accumulation:</strong> Combined MICETRAP
+              observations resolve how localized boundary-layer dynamics prevent ozone mixing.
+              <strong>(A) UAS Profiles</strong> capture a thermally decoupled boundary layer capping near-surface
+              O<sub>3</sub> depletion.
+              <strong>(B) ZX300 LiDAR Wind Vectors</strong> reveal gentle downward subsidence, forcing
+              O<sub>3</sub>-rich air to pool and accumulate in the residual layer aloft rather than mixing down to the
+              canopy interface.
+            </div>
 
           </div>
 
-          
+
 
         </div>
         <!-- SECTION 6: ACKNOWLEDGMENTS, REFERENCES & QR -->
@@ -1728,7 +1759,8 @@
             </div>
             <div class="figure-caption">
               <strong>Canopy-Scale Heterogeneity:</strong> 8 surveys (32,110 points; 9.0 m AGL at 1 m/s) span 12.4–49.5
-              ppb O<sub>3</sub> across both ACRE sites, co-registered to Sentera 6X Chlorophyll Index - Red-Edge (CI<sub>re</sub>) rasters.
+              ppb O<sub>3</sub> across both ACRE sites, co-registered to Sentera 6X Chlorophyll Index - Red-Edge
+              (CI<sub>re</sub>) rasters.
               <br><strong>Canopy Exchange:</strong> <em>Left:</em> 2026-10-19 @ ~16:00 EDT (9 m AGL) maps 40.0–47.5
               ppb O<sub>3</sub> over crop NDRE with 1-min wind barbs. <em>Right:</em> Boxplots across 8 flights resolve
               nocturnal O<sub>3</sub> titration (~22 ppb) and respiratory CO<sub>2</sub> buildup (~475 ppm) on
@@ -1792,13 +1824,15 @@
             <li><strong>Coastal Lake-Breeze Plume Transport (WiscoDISCO-26):</strong> Sequential UAS soundings and
               LiDAR winds capture onshore lake-breeze inflow replacing morning stratification, advecting elevated
               urban-influenced O<sub>3</sub> plumes (~55–68 ppb) inland over the lakeshore canopy.</li>
-            <li><strong>Cropland Exchange &amp; Residual-Layer Dynamics (MICETRAP):</strong> Vertical profiles reveal nocturnal surface titration (ΔO<sub>3</sub> up to +18.2 ppb), and
+            <li><strong>Cropland Exchange &amp; Residual-Layer Dynamics (MICETRAP):</strong> Vertical profiles reveal
+              nocturnal surface titration (ΔO<sub>3</sub> up to +18.2 ppb), and
               subsidence-capped residual-layer O<sub>3</sub> accumulation, while 9 m AGL transects over Sentera 6X
               CI<sub>re</sub> imagery resolve canopy-scale O<sub>3</sub>–CO<sub>2</sub> anti-correlation.</li>
             <li><strong>Future Work:</strong> Electrically/mechanically isolate the LI-840 (with inlet lag/drying
               corrections), assimilate O-ACES NO<sub>2</sub> profiles with tower eddy-covariance fluxes, fuse
               Sentera 6X thermal/CI<sub>re</sub> rasters to partition stomatal vs. non-stomatal O<sub>3</sub> sinks,
-              and leverage 3D UAS gradients to evaluate sub-grid vertical mixing and horizontal advection parameterizations in regional air quality models.</li>
+              and leverage 3D UAS gradients to evaluate sub-grid vertical mixing and horizontal advection
+              parameterizations in regional air quality models.</li>
           </ul>
         </div>
 
@@ -1969,6 +2003,7 @@
       sub: 'Kenosha, WI (Shoreline)',
       coords: [42.504545, -87.809364],
       color: '#6b21a8',
+      stroke: '#1e293b',
       labelClass: 'label-wi',
       direction: 'right',
       offset: [14, 0]
