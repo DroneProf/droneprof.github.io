@@ -622,6 +622,11 @@
       flex-shrink: 0;
     }
 
+    #section-references .reference-num {
+      font-size: 11.5pt;
+      padding: 1pt 5pt;
+    }
+
     .placeholder-box {
       border: 2.5pt dashed var(--aged-gold);
       background: #FCF9F2;
@@ -798,7 +803,8 @@
       </div>
 
       <h1 class="poster-title">
-        Multi-Platform UAS and Wind LiDAR Observations of Ozone, Trace Gases, and Boundary-Layer Dynamics Across Cropland and
+        Multi-Platform UAS and Wind LiDAR Observations of Ozone, Trace Gases, and Boundary-Layer Dynamics Across
+        Cropland and
         Coastal Lake-Breeze Regimes
       </h1>
 
@@ -845,7 +851,7 @@
       <section class="column">
 
         <!-- SECTION 1: MOTIVATION -->
-        <div class="section-card">
+        <div class="section-card" style="margin-bottom: 0.25in;">
           <div class="section-header">
             <span class="section-num">01</span>
             <h2 class="section-title">Motivation &amp; Scope</h2>
@@ -855,12 +861,12 @@
 
             <!-- FLOATED LATEX EQUATION BOX (Nested to allow wrapping) -->
             <div
-              style="float: right; width: 44%; min-width: 280px; background-color: #FAF8F4; border-left: 4px solid #EBD99F; padding: 10px 12px; margin: 4px 0 12px 16px; border-radius: 4px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); box-sizing: border-box;">
+              style="float: right; width: 44%; min-width: 280px; background-color: #FAF8F4; border-left: 4px solid #EBD99F; padding: 4px 8px; margin: 4px 0 10px 14px; border-radius: 4px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); box-sizing: border-box;">
               <div
-                style="font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.5px; color: #4a5568; margin-bottom: 4px; font-weight: bold; line-height: 1.2;">
+                style="font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px; color: #4a5568; margin-bottom: 2px; font-weight: bold; line-height: 1.15;">
                 Boundary-Layer Scalar Conservation [1]:
               </div>
-              <div style="font-size: 1.05em; padding: 4px 0; text-align: center;">
+              <div style="font-size: 1.32em; padding: 0; text-align: center;">
                 \(\frac{\partial c}{\partial t} + u_j \frac{\partial c}{\partial x_j} = -\frac{\partial \langle w'c'
                 \rangle}{\partial z} + S_{\text{chem}} + S_{\text{bio}}\)
               </div>
@@ -871,33 +877,35 @@
 
               <!-- display: block forces the browser to wrap text around the floated box -->
               <li style="display: block; list-style-type: disc; margin-bottom: 12px;">
-                <strong>The Scalar Budget Dilemma:</strong> Surface $O_3$, $NO_2$, and $CO_2$ levels reflect a mix of
-                <strong>vertical mixing</strong>, <strong>horizontal advection</strong>, and <strong>local
-                  sources/sinks</strong>,
-                but <strong>single-height tower measurements can't separate these processes</strong>
+                <strong>The Scalar Budget Dilemma:</strong> Surface $O_3$, $NO_2$, and $CO_2$ concentrations reflect a
+                mix of
+                vertical mixing, horizontal advection, and local
+                sources/sinks,
+                but single-height tower measurements can't separate these processes.
 
               </li>
 
               <li style="display: block; list-style-type: disc; margin-bottom: 12px;">
-                <strong>The Observational Gap:</strong> Towers assume <strong>horizontal homogeneity</strong>, leaving
-                <strong>spatial variability between sites unresolved</strong>. While UAS platforms
-                combining <strong>vertical profiling (up to 121 m AGL)</strong> with <strong>fixed-height
-                  validation</strong> have been shown to resolve <strong>vertical O3
-                  transport</strong> <span class="fig-cite"><a href="#ref-2" class="fig-cite-link"
+                <strong>The Observational Gap:</strong> Towers assume horizontal homogeneity, leaving
+                spatial variability between different tower sites unresolved. While UAS platforms
+                combining vertical profiling (up to 121 m AGL) with fixed-height
+                validation have been shown to resolve vertical O3 transport
+                <span class="fig-cite"><a href="#ref-2" class="fig-cite-link"
                     title="Jump to Reference 2: Womack et al. (2022)">[2]</a></span><span class="fig-cite"><a
                     href="#ref-3" class="fig-cite-link"
                     title="Jump to Reference 3: Womack et al. (2022)">[3]</a></span><span class="fig-cite"><a
                     href="#ref-4" class="fig-cite-link"
-                    title="Jump to Reference 4: Womack et al. (2022)">[4]</a></span>, it remains unknown whether this
-                same
-                platform can be extended to resolve <strong>horizontal</strong> gradients in $O_3$, $NO_2$, and $CO_2$
+                    title="Jump to Reference 4: Womack et al. (2022)">[4]</a></span>,
+                there remain limited experimental studies leveraging this platform to assess the exact spatial and
+                temporal resolutions required to evaluate or validate horizontal gradients in $O_3$, $NO_2$, and $CO_2$
                 between measurement sites.
               </li>
 
+
               <li style="display: block; list-style-type: disc; margin-bottom: 12px;">
-                <strong>This Project's Scope:</strong> Extend this approach with <strong>horizontal UAS
-                  transects</strong> of $O_3$, $NO_2$, and $CO_2$ to capture spatial gradients <strong>between
-                  towers</strong>, closing the scalar budget that single points cannot.
+                <strong>This Project's Scope:</strong> Extend this approach with horizontal UAS
+                transects of $O_3$, $NO_2$, and $CO_2$ to capture spatial gradients between
+                towers, closing the scalar budget that single points cannot.
               </li>
             </ul>
 
@@ -908,20 +916,17 @@
           <div class="rq-box" style="margin-top: 15px;">
             <div class="rq-label">Core Scientific Research Questions</div>
             <div class="rq-item">
-              <b>RQ1 (Vertical Coupling):</b> How do thermal stability and surface-layer stratification decouple
-              regional trace gas transport aloft from localized canopy sinks within the critical 0–121 m AGL
-              interface?
+              <b>RQ1 (Vertical Coupling):</b> To what extent does stable nocturnal stratification challenge standard surface layer flux parameterizations within the 0-121 m AGL interface?
             </div>
             <div class="rq-item">
-              <b>RQ2 (Spatial Budget Closure):</b> Can sub-kilometer horizontal gradient mapping quantify advective
-              fluxes between tower footprints to close the localized scalar budget across heterogeneous terrain?
+              <b>RQ2 (Horizontal Gradients):</b> Can horizontal UAS trace gas mapping resolve the microscale gradients required to evaluate advective transport between tower footprints?
             </div>
           </div>
         </div>
 
 
         <!-- SECTION 2: PLATFORM & METHODOLOGY -->
-        <div class="section-card">
+        <div class="section-card" style="margin-bottom: 0;">
           <div class="section-header">
             <span class="section-num">02</span>
             <h2 class="section-title">SkyFlux UAS &amp; Payload</h2>
@@ -934,7 +939,7 @@
               SYSTEM / INSTRUMENT PLATFORM &amp; PAYLOAD
             </div>
             <div class="poster-module-container"
-              style="display: flex; flex-direction: row; gap: 16px; align-items: stretch; padding: 10px; box-sizing: border-box; width: 100%; background-color: #FAF8F4;">
+              style="display: flex; flex-direction: row; gap: 12px; align-items: stretch; padding: 8px; box-sizing: border-box; width: 100%; background-color: #FAF8F4;">
               <!-- Photo & Caption -->
               <div class="photo-column"
                 style="flex: 6; display: flex; flex-direction: column; justify-content: space-between; background: #FFFFFF; border: 1.5px solid #CBBA96; padding: 10px; border-radius: 4px; box-sizing: border-box;">
@@ -944,7 +949,7 @@
                     style="width: 100%; height: 100%; object-fit: cover; border-radius: 2px;">
                 </div>
                 <p
-                  style="margin: 8px 0 0 0; font-size: 10px; line-height: 1.3; color: #555960; border-left: 2.5px solid #CBBA96; padding-left: 8px; box-sizing: border-box;">
+                  style="margin: 8px 0 0 0; font-size: 14px; line-height: 1.4; color: #555960; border-left: 2.5px solid #CBBA96; padding-left: 8px; box-sizing: border-box;">
                   <strong>SkyFlux Platform:</strong> Aurelia X6 MAX heavy-lift hexacopter configured with custom
                   atmospheric profiling payload, featuring a 2B Tech POM (O<sub>3</sub>), LI-COR LI-840
                   (CO<sub>2</sub>/H<sub>2</sub>O),
@@ -957,66 +962,71 @@
               <div class="table-column"
                 style="flex: 5; display: flex; flex-direction: column; justify-content: space-between; background: #FFFFFF; border: 1.5px solid #CBBA96; padding: 0; border-radius: 4px; overflow: hidden; box-sizing: border-box;">
                 <table class="payload-table"
-                  style="width: 100%; height: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.25; margin: 0; padding: 0;">
+                  style="width: 100%; height: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.2; margin: 0; padding: 0;">
                   <thead>
                     <tr style="background-color: #000000; color: #CBBA96; text-align: left;">
                       <th
-                        style="padding: 10px 8px; font-weight: 800; border-bottom: 2px solid #CBBA96; letter-spacing: 0.5px; text-transform: uppercase;">
+                        style="padding: 6px 6px; font-weight: 800; border-bottom: 2px solid #CBBA96; letter-spacing: 0.5px; text-transform: uppercase;">
                         System / Instrument</th>
                       <th
-                        style="padding: 10px 8px; font-weight: 800; border-bottom: 2px solid #CBBA96; letter-spacing: 0.5px; text-transform: uppercase;">
+                        style="padding: 6px 6px; font-weight: 800; border-bottom: 2px solid #CBBA96; letter-spacing: 0.5px; text-transform: uppercase;">
                         Principle / Rating</th>
                       <th
-                        style="padding: 10px 8px; font-weight: 800; border-bottom: 2px solid #CBBA96; text-align: right; letter-spacing: 0.5px; text-transform: uppercase;">
+                        style="padding: 6px 6px; font-weight: 800; border-bottom: 2px solid #CBBA96; text-align: right; letter-spacing: 0.5px; text-transform: uppercase;">
                         Rate / Value</th>
                     </tr>
                   </thead>
                   <tbody style="color: #2D2D2D;">
                     <tr style="border-bottom: 1px solid #E5E7EB; background-color: #FAF8F4;">
-                      <td style="padding: 8px; font-weight: 700; color: #000000;">Aurelia X6 MAX</td>
-                      <td style="padding: 8px;">MTOW: 15.57 kg · Payload: 6 kg · Max Speed: 15.6 m/s · Flight: 70 min
+                      <td style="padding: 4px 6px; font-weight: 700; color: #000000;">Aurelia X6 MAX</td>
+                      <td style="padding: 4px 6px;">MTOW: 15.57 kg · Payload: 6 kg · Max Speed: 15.6 m/s · Flight: 70
+                        min
                       </td>
                       <td
-                        style="padding: 8px; text-align: right; font-family: monospace; font-weight: 600; color: #555960;">
+                        style="padding: 4px 6px; text-align: right; font-family: monospace; font-weight: 600; color: #555960;">
                         —</td>
                     </tr>
                     <tr style="border-bottom: 1.5px solid #CBBA96;">
-                      <td style="padding: 8px; font-weight: 700; color: #000000;">Flight Systems</td>
-                      <td style="padding: 8px;">Autopilot: Cube Orange+ / ArduCopter V4.5.7</td>
-                      <td style="padding: 8px; text-align: right; font-family: monospace; font-weight: 600;">10-25 Hz
+                      <td style="padding: 4px 6px; font-weight: 700; color: #000000;">Flight Systems</td>
+                      <td style="padding: 4px 6px;">Autopilot: Cube Orange+ / ArduCopter V4.5.7</td>
+                      <td style="padding: 4px 6px; text-align: right; font-family: monospace; font-weight: 600;">10-25
+                        Hz
                       </td>
                     </tr>
                     <tr style="border-bottom: 1px solid #E5E7EB; background-color: #FAF8F4;">
-                      <td style="padding: 8px; font-weight: 700;">2B Tech POM</td>
-                      <td style="padding: 8px;">Ozone (O<sub>3</sub>) · UV Absorption (254 nm)</td>
-                      <td style="padding: 8px; text-align: right; font-family: monospace; font-weight: 600;">0.1 Hz
+                      <td style="padding: 4px 6px; font-weight: 700;">2B Tech POM</td>
+                      <td style="padding: 4px 6px;">Ozone (O<sub>3</sub>) · UV Absorption (254 nm)</td>
+                      <td style="padding: 4px 6px; text-align: right; font-family: monospace; font-weight: 600;">0.1 Hz
                       </td>
                     </tr>
                     <tr style="border-bottom: 1px solid #E5E7EB;">
-                      <td style="padding: 8px; font-weight: 700;">LI-COR LI-840</td>
-                      <td style="padding: 8px;">CO<sub>2</sub> &amp; H<sub>2</sub>O · Non-Dispersive IR (NDIR)</td>
-                      <td style="padding: 8px; text-align: right; font-family: monospace; font-weight: 600;">2 Hz</td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid #E5E7EB; background-color: #FAF8F4;">
-                      <td style="padding: 8px; font-weight: 700;">InterMet iMet-XQ2</td>
-                      <td style="padding: 8px;">T, RH, Pressure, GPS · Thermistor/Capacitive</td>
-                      <td style="padding: 8px; text-align: right; font-family: monospace; font-weight: 600;">1 Hz</td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid #E5E7EB;">
-                      <td style="padding: 8px; font-weight: 700;">OACES</td>
-                      <td style="padding: 8px;">NO<sub>2</sub> · Broadband Cavity-Enhanced Spectrometer</td>
-                      <td style="padding: 8px; text-align: right; font-family: monospace; font-weight: 600;">~1 Hz
+                      <td style="padding: 4px 6px; font-weight: 700;">LI-COR LI-840</td>
+                      <td style="padding: 4px 6px;">CO<sub>2</sub> &amp; H<sub>2</sub>O · Non-Dispersive IR (NDIR)</td>
+                      <td style="padding: 4px 6px; text-align: right; font-family: monospace; font-weight: 600;">2 Hz
                       </td>
                     </tr>
                     <tr style="border-bottom: 1px solid #E5E7EB; background-color: #FAF8F4;">
-                      <td style="padding: 8px; font-weight: 700;">ZX300</td>
-                      <td style="padding: 8px;">Doppler Wind Gates (10–200 m)</td>
-                      <td style="padding: 8px; text-align: right; font-family: monospace; font-weight: 600;">1 Hz</td>
+                      <td style="padding: 4px 6px; font-weight: 700;">InterMet iMet-XQ2</td>
+                      <td style="padding: 4px 6px;">T, RH, Pressure, GPS · Thermistor/Capacitive</td>
+                      <td style="padding: 4px 6px; text-align: right; font-family: monospace; font-weight: 600;">1 Hz
+                      </td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #E5E7EB;">
+                      <td style="padding: 4px 6px; font-weight: 700;">OACES</td>
+                      <td style="padding: 4px 6px;">NO<sub>2</sub> · Broadband Cavity-Enhanced Spectrometer</td>
+                      <td style="padding: 4px 6px; text-align: right; font-family: monospace; font-weight: 600;">~1 Hz
+                      </td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #E5E7EB; background-color: #FAF8F4;">
+                      <td style="padding: 4px 6px; font-weight: 700;">ZX300</td>
+                      <td style="padding: 4px 6px;">Doppler Wind Gates (10–200 m)</td>
+                      <td style="padding: 4px 6px; text-align: right; font-family: monospace; font-weight: 600;">1 Hz
+                      </td>
                     </tr>
                     <tr style="border-bottom: none;">
-                      <td style="padding: 8px; font-weight: 700;">Sentera 6X Thermal Pro</td>
-                      <td style="padding: 8px;">CI<sub>re</sub> GeoTIFF Thermal Multispectral</td>
-                      <td style="padding: 8px; text-align: right; font-family: monospace; font-weight: 600;">Spatial
+                      <td style="padding: 4px 6px; font-weight: 700;">Sentera 6X Thermal Pro</td>
+                      <td style="padding: 4px 6px;">CI<sub>re</sub> GeoTIFF Thermal Multispectral</td>
+                      <td style="padding: 4px 6px; text-align: right; font-family: monospace; font-weight: 600;">Spatial
                       </td>
                     </tr>
                   </tbody>
@@ -1254,24 +1264,175 @@
               font-weight="600">Powers GPS &amp; MAX3232 Logic</text>
           </svg>
 
-          <!-- OACES figure with Numbered Citation -->
+          <!-- OACES figure with Numbered Citation & Annotated Callouts -->
           <div class="figure-card" id="fig-oaces">
             <div class="figure-finding-title">
               <span class="fig-tag">OACES</span>
               Onboard-UAS Absorption Cavity Enhanced Spectrometer for NO<sub>2</sub>
             </div>
             <div class="figure-stack">
-              <div class="figure-img-wrap">
-                <img src="img/oaces.png" style="max-height: 5.55in; width: auto;" alt="OACES Instrument">
+              <div class="figure-img-wrap" style="background: #FFFFFF; padding: 4pt;">
+                <svg viewBox="0 0 1200 650" xmlns="http://www.w3.org/2000/svg"
+                  style="width: 100%; max-height: 5.1in; height: auto; display: block; font-family: 'Helvetica Neue', Arial, sans-serif;">
+                  <defs>
+                    <marker id="oaces-dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5">
+                      <circle cx="4" cy="4" r="3" fill="#8E6F3E" stroke="#000000" stroke-width="1" />
+                    </marker>
+                  </defs>
+
+                  <!-- Main OACES CAD Image -->
+                  <image href="img/oaces.png" x="150" y="130" width="900" height="450"
+                    preserveAspectRatio="xMidYMid meet" />
+
+                  <!-- 3. Upper-Right Inset: Custom LabVIEW GUI -->
+                  <g>
+                    <!-- Outer GUI Box -->
+                    <rect x="983" y="10" width="357" height="249.2" rx="7" fill="#FAF8F4" stroke="#000000"
+                      stroke-width="2.24" />
+
+                    <!-- Header Bar -->
+                    <rect x="983" y="10" width="357" height="30.8" rx="5.6" fill="#000000" />
+
+                    <!-- Header Text -->
+                    <text x="1161.5" y="29" text-anchor="middle" fill="#CFB991" font-size="15.4" font-weight="800"
+                      letter-spacing="0.84">
+                      CUSTOM LABVIEW GUI (BBB | usb0)
+                    </text>
+
+                    <!-- Inner GUI Image -->
+                    <image href="img/OACES_LabView.png" x="992.8" y="46.4" width="337.4" height="204.4"
+                      preserveAspectRatio="xMidYMid meet" />
+                  </g>
+
+
+                  <!-- 4. Yellow Box: BeagleBone Black + pyCES -->
+                  <g>
+                    <line x1="165" y1="92" x2="345" y2="315" stroke="#000000" stroke-width="1.6"
+                      marker-end="url(#oaces-dot)" />
+                    <rect x="12" y="16" width="275" height="76" rx="4" fill="#FAF8F4" stroke="#CFB991"
+                      stroke-width="1.6" />
+                    <text x="22" y="37" fill="#000000" font-size="13.5" font-weight="800">BeagleBone Black + Custom
+                      Cape</text>
+                    <text x="22" y="56" fill="#374151" font-size="12" font-weight="600">Runs pyCES acquisition
+                      software</text>
+                    <text x="22" y="74" fill="#555960" font-size="11.5">designed by C. Womack, NOAA CSL
+                      [5]</a></span></text>
+                  </g>
+
+                  <!-- 5. Darker Grey Box: Voltage Regulator -->
+                  <g>
+                    <line x1="455" y1="92" x2="585" y2="262" stroke="#000000" stroke-width="1.6"
+                      marker-end="url(#oaces-dot)" />
+                    <rect x="315" y="16" width="275" height="76" rx="4" fill="#FAF8F4" stroke="#CFB991"
+                      stroke-width="1.6" />
+                    <text x="325" y="37" fill="#000000" font-size="13.5" font-weight="800">DC-DC Converter Voltage
+                      Regulator</text>
+                    <text x="325" y="56" fill="#374151" font-size="12" font-weight="600">Steps down drone flight
+                      battery</text>
+                    <text x="325" y="74" fill="#555960" font-size="11.5">to power BBB, LED, TEC &amp; SR6</text>
+                  </g>
+
+                  <!-- 1. Silver Box: Ocean Optics SR6 -->
+                  <g>
+                    <line x1="765" y1="92" x2="805" y2="235" stroke="#000000" stroke-width="1.6"
+                      marker-end="url(#oaces-dot)" />
+                    <rect x="615" y="16" width="295" height="76" rx="4" fill="#FAF8F4" stroke="#CFB991"
+                      stroke-width="1.6" />
+                    <text x="625" y="37" fill="#000000" font-size="13.5" font-weight="800">Ocean Optics SR6
+                      Spectrometer</text>
+                    <text x="625" y="56" fill="#374151" font-size="12" font-weight="600">High-sensitivity miniature
+                      UV-Vis</text>
+                    <text x="625" y="74" fill="#555960" font-size="11.5">broadband cavity detector</text>
+                  </g>
+
+                  <!-- 6. Left Housing: Collection Optics -->
+                  <g>
+                    <line x1="255" y1="305" x2="355" y2="460" stroke="#000000" stroke-width="1.6"
+                      marker-end="url(#oaces-dot)" />
+                    <rect x="10" y="242" width="250" height="68" rx="4" fill="#FAF8F4" stroke="#CFB991"
+                      stroke-width="1.6" />
+                    <text x="20" y="264" fill="#000000" font-size="13.5" font-weight="800">Collection Optics
+                      Housing</text>
+                    <text x="20" y="283" fill="#374151" font-size="12" font-weight="600">Bandpass filter &amp;
+                      collection lens</text>
+                    <text x="20" y="300" fill="#555960" font-size="11.5">couples cavity output into fiber</text>
+                  </g>
+
+                  <!-- 2. Tail on Orange Cylinder: Fiber Optic Cable -->
+                  <g>
+                    <line x1="220" y1="510" x2="230" y2="442" stroke="#000000" stroke-width="1.6"
+                      marker-end="url(#oaces-dot)" />
+                    <rect x="10" y="510" width="255" height="62" rx="4" fill="#FAF8F4" stroke="#CFB991"
+                      stroke-width="1.6" />
+                    <text x="20" y="532" fill="#000000" font-size="13.5" font-weight="800">Fiber Optic Cable</text>
+                    <text x="20" y="551" fill="#374151" font-size="12" font-weight="600">Routes filtered cavity light to
+                      SR6</text>
+                  </g>
+
+                  <!-- 9. Tube between Teflon Fittings: PTFE Optical Cavity -->
+                  <g>
+                    <line x1="435" y1="572" x2="535" y2="457" stroke="#000000" stroke-width="1.6"
+                      marker-end="url(#oaces-dot)" />
+                    <rect x="290" y="572" width="290" height="68" rx="4" fill="#FAF8F4" stroke="#CFB991"
+                      stroke-width="1.6" />
+                    <text x="300" y="594" fill="#000000" font-size="13.5" font-weight="800">PTFE Optical Cavity</text>
+                    <text x="300" y="613" fill="#374151" font-size="12" font-weight="600">19.1 mm ID × 23 cm
+                      length</text>
+                    <text x="300" y="630" fill="#555960" font-size="11.5">Low-loss sample cell between fittings</text>
+                  </g>
+
+                  <!-- 10. Manifold on Two Teflon Fittings -->
+                  <g>
+                    <line x1="735" y1="572" x2="695" y2="470" stroke="#000000" stroke-width="1.6"
+                      marker-end="url(#oaces-dot)" />
+                    <rect x="605" y="572" width="295" height="68" rx="4" fill="#FAF8F4" stroke="#CFB991"
+                      stroke-width="1.6" />
+                    <text x="615" y="594" fill="#000000" font-size="13.5" font-weight="800">Gas &amp; Sensor
+                      Manifold</text>
+                    <text x="615" y="613" fill="#374151" font-size="12" font-weight="600">Connects to both Teflon
+                      fittings for</text>
+                    <text x="615" y="630" fill="#555960" font-size="11.5">calibration gas, pump, T &amp; RH ports</text>
+                  </g>
+
+                  <!-- 7. Right End of Tube: Parabolic Mirror (Now at Upper Position) -->
+                  <g>
+                    <!-- Line adjusted to start from the new upper height (y1=340) and shifted right -->
+                    <line x1="973" y1="340" x2="845" y2="410" stroke="#000000" stroke-width="1.6"
+                      marker-end="url(#oaces-dot)" />
+
+                    <!-- Box moved up to y=302, shifted right to x=973 -->
+                    <rect x="973" y="302" width="255" height="64" rx="4" fill="#FAF8F4" stroke="#CFB991"
+                      stroke-width="1.6" />
+                    <text x="983" y="324" fill="#000000" font-size="13.5" font-weight="800">Off-axis Parabolic Mirror</text>
+                    <text x="983" y="343" fill="#374151" font-size="12" font-weight="600">Focuses LED through first set of optics</text>
+                  </g>
+
+                  <!-- 8. Back Below SR6: 457 nm LED & TEC (Now at Lower Position) -->
+                  <g>
+                    <!-- Line adjusted to start from the new lower height (y1=505) and shifted right -->
+                    <line x1="973" y1="505" x2="880" y2="440" stroke="#000000" stroke-width="1.6"
+                      marker-end="url(#oaces-dot)" />
+
+                    <!-- Box moved down to y=472, shifted right to x=973 -->
+                    <rect x="973" y="472" width="255" height="66" rx="4" fill="#FAF8F4" stroke="#CFB991"
+                      stroke-width="1.6" />
+                    <text x="983" y="494" fill="#000000" font-size="13.5" font-weight="800">457 nm LED &amp; TEC</text>
+                    <text x="983" y="513" fill="#374151" font-size="12" font-weight="600">Thermoelectric
+                      cooler-stabilized</text>
+                    <text x="983" y="529" fill="#555960" font-size="11.5">light source below SR6</text>
+                  </g>
+
+
+                </svg>
               </div>
             </div>
             <div class="figure-caption">
-              <strong>OACES:</strong> The 1.20 kg custom-built micro-broadband cavity-enhanced spectrometer integrates
-              an Ocean Optics SR6 spectrometer core (&lt; 35 W power draw) as a lightweight evolution of the 3.05 kg
-              mACES architecture <span class="fig-cite"><a href="#ref-5" class="fig-cite-link"
-                  title="Jump to Reference 5: Womack et al. (2022)">[5]</a></span>. It targets a 1 s NO<sub>2</sub>
-              1σ precision ≤ 43 ppt (7 ppt in 30 s), enabling high-sensitivity, fast-response vertical
-              profiling and boundary layer mapping from lightweight UAV platforms.
+              <strong>OACES Architecture &amp; Controls:</strong> The 1.20 kg custom-built micro-broadband
+              cavity-enhanced
+              spectrometer integrates an Ocean Optics SR6 spectrometer (&lt; 35 W power draw) as a lightweight evolution
+              of the 3.05 kg mACES architecture <span class="fig-cite"><a href="#ref-5" class="fig-cite-link"
+                  title="Jump to Reference 5: Womack et al. (2022)">[5]</a></span>, targeting 1 s NO<sub>2</sub>
+              1σ precision ≤ 43 ppt (7 ppt in 30 s) under BeagleBone Black (<code>pyCES</code>) &amp; LabVIEW control.
             </div>
           </div>
 
@@ -1284,7 +1445,7 @@
       <section class="column column-divider-left" style="justify-content: space-between;">
 
         <!-- SECTION 3: CAMPAIGN DEPLOYMENTS & VALIDATION -->
-        <div class="section-card" style="display: flex; flex-direction: column; gap: 22pt; margin-bottom: 18pt;">
+        <div class="section-card" style="display: flex; flex-direction: column; gap: 22pt; margin-bottom: 10pt;">
           <div class="section-header" style="margin-bottom: 0;">
             <span class="section-num">03</span>
             <h2 class="section-title">Campaign Sites &amp; Validation</h2>
@@ -1300,12 +1461,12 @@
               <div id="regional-map-container">
                 <div id="poster-leaflet-map"></div>
                 <span
-                  style="position: absolute; bottom: 6pt; left: 6pt; z-index: 1000; background: rgba(0,0,0,0.75); color: #fff; font-size: 9pt; padding: 2pt 6pt; border-radius: 4pt; text-transform: uppercase; letter-spacing: 0.5px;">Regional
+                  style="position: absolute; bottom: 6pt; left: 6pt; z-index: 1000; background: rgba(0,0,0,0.75); color: #fff; font-size: 12pt; padding: 2pt 6pt; border-radius: 4pt; text-transform: uppercase; letter-spacing: 0.5px;">Regional
                   Overview</span>
               </div>
-              <div style="padding: 8pt 3pt; font-size: 11pt; line-height: 1.35;">
+              <div style="padding: 8pt 3pt; font-size: 19pt; line-height: 1.35;">
                 <strong style="color: var(--aged-gold, #cbb677); display: block; margin-bottom: 2pt;">Study Sites:
-                  Kenosha and West Lafayette (260 km apart)</strong>
+                  Kenosha, WI and West Lafayette, IN (260 km apart)</strong>
                 Paired inland agricultural (ACRE) and coastal shoreline (Kenosha) boundary layer regimes across
                 southern Lake Michigan.
               </div>
@@ -1320,11 +1481,11 @@
                 <img src="img/site_kenosha.jpeg" alt="Chiwaukee Prairie Orthophoto"
                   style="width: 100%; height: 100%; object-fit: cover;">
                 <span
-                  style="position: absolute; bottom: 6pt; left: 6pt; background: rgba(0,0,0,0.75); color: #fff; font-size: 9pt; padding: 2pt 6pt; border-radius: 4pt; text-transform: uppercase; letter-spacing: 0.5px;">WiscoDISCO-26</span>
+                  style="position: absolute; bottom: 6pt; left: 6pt; background: rgba(0,0,0,0.75); color: #fff; font-size: 12pt; padding: 2pt 6pt; border-radius: 4pt; text-transform: uppercase; letter-spacing: 0.5px;">WiscoDISCO-26</span>
               </div>
-              <div style="padding: 8pt 3pt; font-size: 11pt; line-height: 1.35;">
+              <div style="padding: 8pt 3pt; font-size: 19pt; line-height: 1.35;">
                 <strong style="color: var(--aged-gold, #cbb677); display: block; margin-bottom: 2pt;">Chiwaukee
-                  Prairie SNA, WI</strong>
+                  Prairie SNA, WI</strong><br>
                 Coastal wetland directly on Lake Michigan; captures lake-breeze frontal convergence, ozone titration,
                 and advected urban plumes.
               </div>
@@ -1337,9 +1498,9 @@
                 <img src="img/site_acre.jpeg" alt="Purdue ACRE Orthophoto"
                   style="width: 100%; height: 100%; object-fit: cover;">
                 <span
-                  style="position: absolute; bottom: 6pt; left: 6pt; background: rgba(0,0,0,0.75); color: #fff; font-size: 9pt; padding: 2pt 6pt; border-radius: 4pt; text-transform: uppercase; letter-spacing: 0.5px;">MICETRAP</span>
+                  style="position: absolute; bottom: 6pt; left: 6pt; background: rgba(0,0,0,0.75); color: #fff; font-size: 12pt; padding: 2pt 6pt; border-radius: 4pt; text-transform: uppercase; letter-spacing: 0.5px;">MICETRAP</span>
               </div>
-              <div style="padding: 8pt 3pt; font-size: 10.5pt; line-height: 1.35;">
+              <div style="padding: 8pt 3pt; font-size: 19pt; line-height: 1.35;">
                 <strong style="color: var(--aged-gold, #cbb677); display: block; margin-bottom: 2pt;">Purdue Agronomy
                   Center for Research &amp; Education (ACRE), IN</strong>
                 Intensive cropland site targeting canopy exchange; dual deployments at the Research Trailer and
@@ -1357,14 +1518,14 @@
               style="background: var(--soft-tint, #FAF8F4); border: 1px solid #EBD99F; border-left: 4px solid var(--aged-gold, #8E6F3E); padding: 8pt 12pt; border-radius: 0 6pt 6pt 0;">
               <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4pt;">
                 <span
-                  style="font-family: var(--font-display-cond); font-weight: 900; font-size: 15pt; letter-spacing: 0.03em; color: var(--purdue-black, #000000); text-transform: uppercase;">
-                  WiscoDISCO-26 · 11 Sorties
+                  style="font-family: var(--font-display-cond); font-weight: 900; font-size: 25pt; letter-spacing: 0.03em; color: var(--purdue-black, #000000); text-transform: uppercase;">
+                  WiscoDISCO-26<br>11 Sorties
                 </span>
                 <span style="font-size: 13pt; font-weight: 700; color: var(--aged-gold, #8E6F3E);">
                   Kenosha Shoreline (Jul 13–15, 2026)
                 </span>
               </div>
-              <p style="margin: 0; font-size: 10.5pt; line-height: 1.35; color: #1e293b;">
+              <p style="margin: 0; font-size: 18pt; line-height: 1.35; color: #1e293b;">
                 <strong>Flight Operations:</strong> 11 vertical profiles (≤121.0 m AGL) across 3 intensive days
                 profiling coastal lake-breeze frontal structure.<br>
                 <strong>Payload Configuration:</strong> OACES (NO<sub>2</sub>), 2B Tech POM (O<sub>3</sub>), and
@@ -1379,14 +1540,14 @@
               style="background: var(--soft-tint, #FAF8F4); border: 1px solid #EBD99F; border-left: 4px solid var(--aged-gold, #8E6F3E); padding: 8pt 12pt; border-radius: 0 6pt 6pt 0;">
               <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4pt;">
                 <span
-                  style="font-family: var(--font-display-cond); font-weight: 900; font-size: 15pt; letter-spacing: 0.03em; color: var(--purdue-black, #000000); text-transform: uppercase;">
-                  MICETRAP · 15 Sorties
+                  style="font-family: var(--font-display-cond); font-weight: 900; font-size: 25pt; letter-spacing: 0.03em; color: var(--purdue-black, #000000); text-transform: uppercase;">
+                  MICETRAP<br>15 Sorties
                 </span>
                 <span style="font-size: 13pt; font-weight: 700; color: var(--aged-gold, #8E6F3E);">
                   Purdue ACRE (Oct–Nov 2026)
                 </span>
               </div>
-              <p style="margin: 0; font-size: 10.5pt; line-height: 1.35; color: #1e293b;">
+              <p style="margin: 0; font-size: 18pt; line-height: 1.35; color: #1e293b;">
                 <strong>Flight Operations:</strong> 7 vertical profiles (≤121.0 m AGL) + 6 horizontal transects (9
                 m ATO) at Research Trailer; 2 horizontal transects (9 m ATO) at Weather Station.<br>
                 <strong>Payload Configuration:</strong> 2B Tech POM (O<sub>3</sub>), LI-COR LI-840
@@ -1399,76 +1560,147 @@
           </div>
 
           <!-- Custom Technical Vector Schematic: SKYFLUX SITE ARCHITECTURE -->
-          <svg class="svg-schematic" viewBox="0 0 960 278" xmlns="http://www.w3.org/2000/svg"
-            style="border-radius: 4px; overflow: hidden; margin-bottom: 12pt;">
-            <rect width="960" height="278" rx="4" ry="4" fill="#FFFFFF"></rect>
+          <svg class="svg-schematic" viewBox="0 0 960 286" xmlns="http://www.w3.org/2000/svg"
+            style="border-radius: 4px; overflow: hidden; margin-bottom: 12pt; width: 100%; height: auto;">
+            <!-- Canvas Background -->
+            <rect width="960" height="286" rx="4" ry="4" fill="#FFFFFF"></rect>
+
+            <!-- Top Banner / Title Header -->
             <rect x="0" y="0" width="960" height="34" rx="4" ry="4" fill="#000000"></rect>
             <rect x="0" y="10" width="960" height="24" fill="#000000"></rect>
             <text x="18" y="23" fill="#CFB991" font-family="UnitedSansCond, Impact, sans-serif" font-size="16"
               font-weight="900" letter-spacing="2">SKYFLUX SITE ARCHITECTURE</text>
 
-            <rect x="14" y="42" width="932" height="226" fill="#FAF8F4" stroke="#EBD99F" stroke-width="1.5" rx="3"
+            <!-- Main Schematic Frame -->
+            <rect x="14" y="42" width="932" height="236" fill="#FAF8F4" stroke="#EBD99F" stroke-width="1.5" rx="3"
               ry="3"></rect>
-            <rect x="14" y="240" width="932" height="28" fill="#8E6F3E" opacity="0.24"></rect>
-            <line x1="14" y1="240" x2="946" y2="240" stroke="#8E6F3E" stroke-width="2.5"></line>
-            <text x="26" y="259" fill="#000000" font-family="Helvetica Neue, Arial, sans-serif" font-size="13"
+
+            <!-- Ground / Surface Layer -->
+            <rect x="14" y="246" width="932" height="32" fill="#8E6F3E" opacity="0.24"></rect>
+            <line x1="14" y1="246" x2="946" y2="246" stroke="#8E6F3E" stroke-width="2.5"></line>
+            <text x="24" y="265" fill="#000000" font-family="Helvetica Neue, Arial, sans-serif" font-size="12"
               font-weight="700">CROP CANOPY / LAKESHORE SURFACE (0 m AGL)</text>
 
-            <line x1="204" y1="70" x2="204" y2="234" stroke="#8E6F3E" stroke-width="2.5" stroke-dasharray="7,5"></line>
-            <polygon points="204,60 197,74 211,74" fill="#8E6F3E"></polygon>
-            <polygon points="204,238 197,224 211,224" fill="#8E6F3E"></polygon>
-            <rect x="26" y="64" width="164" height="44" fill="#FFFFFF" stroke="#CFB991" stroke-width="1.5" rx="3"
-              ry="3"></rect>
-            <text x="34" y="83" fill="#000000" font-family="Helvetica Neue, Arial, sans-serif" font-size="13"
-              font-weight="800">VERTICAL PROFILE (VP)</text>
-            <text x="34" y="100" fill="#555960" font-family="Helvetica Neue, Arial, sans-serif" font-size="12"
-              font-weight="600">0–120.7 m AGL @ 0.2 m/s</text>
+            <!-- ==================== 1. VERTICAL PROFILING (VP) ==================== -->
+<line x1="204" y1="66" x2="204" y2="240" stroke="#8E6F3E" stroke-width="2.5" stroke-dasharray="7,5"></line>
+<polygon points="204,56 197,70 211,70" fill="#8E6F3E"></polygon>
+<polygon points="204,244 197,230 211,230" fill="#8E6F3E"></polygon>
 
-            <line x1="250" y1="180" x2="540" y2="180" stroke="#000000" stroke-width="2.5" stroke-dasharray="6,4"></line>
-            <polygon points="546,180 533,174 533,186" fill="#000000"></polygon>
-            <rect x="330" y="190" width="190" height="44" fill="#FFFFFF" stroke="#CFB991" stroke-width="1.5" rx="3"
-              ry="3"></rect>
-            <text x="339" y="210" fill="#000000" font-family="Helvetica Neue, Arial, sans-serif" font-size="13"
-              font-weight="800">HORIZONTAL PROFILE (HP)</text>
-            <text x="339" y="227" fill="#555960" font-family="Helvetica Neue, Arial, sans-serif" font-size="12"
-              font-weight="600">9 m AGL @ 1.0 m/s</text>
+<!-- VP Box: Active Purdue Pale Gold Fill & Compact Spacing -->
+<rect x="24" y="54" width="166" height="50" fill="#FAF1DE" stroke="#CFB991" stroke-width="1.5" rx="3" ry="3"></rect>
+<!-- Underline text decoration acts as a built-in line separator without consuming height -->
+<text x="32" y="72" fill="#000000" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="800" text-decoration="underline">VERTICAL PROFILE (VP)</text>
+<text x="32" y="91" fill="#555960" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="600">0–121 m AGL @ 0.2 m/s</text>
 
-            <line x1="230" y1="106" x2="342" y2="106" stroke="#000000" stroke-width="5"></line>
-            <ellipse cx="234" cy="99" rx="28" ry="4.5" fill="#555960"></ellipse>
-            <ellipse cx="338" cy="99" rx="28" ry="4.5" fill="#555960"></ellipse>
-            <ellipse cx="286" cy="96" rx="22" ry="3.5" fill="#6F727B"></ellipse>
-            <rect x="262" y="103" width="48" height="16" fill="#000000"></rect>
-            <rect x="256" y="121" width="60" height="31" fill="#555960" stroke="#CFB991" stroke-width="2.5" rx="2"
+<!-- ==================== 2. HORIZONTAL PROFILING (HP) ==================== -->
+<!-- ==================== 2. HORIZONTAL PROFILING (HP) ==================== -->
+<!-- Trajectory line shifted up slightly to y=194 -->
+<line x1="248" y1="194" x2="520" y2="194" stroke="#000000" stroke-width="2.5" stroke-dasharray="6,4"></line>
+<!-- Arrow head shifted up slightly to match center y=194 -->
+<polygon points="526,194 513,188 513,200" fill="#000000"></polygon>
+
+
+<!-- HP Box: Shifted down to y=200 (bottom is at y=242, clearing the y=246 ground line) -->
+<rect x="330" y="200" width="186" height="42" fill="#FAF1DE" stroke="#CFB991" stroke-width="1.5" rx="3" ry="3"></rect>
+<!-- Underline text decoration acts as a built-in line separator without consuming height -->
+<text x="339" y="216" fill="#000000" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="800" text-decoration="underline">HORIZONTAL PROFILE (HP)</text>
+<text x="339" y="233" fill="#555960" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="600">9 m AGL @ 1.0 m/s</text>
+
+
+
+            <!-- ==================== 3. UAS DRONE PLATFORM ==================== -->
+            <!-- Airframe & Rotors -->
+            <line x1="230" y1="110" x2="342" y2="110" stroke="#000000" stroke-width="5"></line>
+            <ellipse cx="234" cy="103" rx="28" ry="4.5" fill="#555960"></ellipse>
+            <ellipse cx="338" cy="103" rx="28" ry="4.5" fill="#555960"></ellipse>
+            <ellipse cx="286" cy="100" rx="22" ry="3.5" fill="#6F727B"></ellipse>
+            <rect x="262" y="107" width="48" height="16" fill="#000000"></rect>
+            <!-- Payload Bay -->
+            <rect x="256" y="125" width="60" height="31" fill="#555960" stroke="#CFB991" stroke-width="2.5" rx="2"
               ry="2"></rect>
-            <text x="286" y="141" text-anchor="middle" fill="#FFFFFF" font-family="UnitedSansCond, Impact, sans-serif"
+            <text x="286" y="145" text-anchor="middle" fill="#FFFFFF" font-family="UnitedSansCond, Impact, sans-serif"
               font-size="13" font-weight="700">PAYLOAD</text>
-            <line x1="264" y1="152" x2="254" y2="167" stroke="#000000" stroke-width="3"></line>
-            <line x1="308" y1="152" x2="318" y2="167" stroke="#000000" stroke-width="3"></line>
-            <line x1="246" y1="167" x2="326" y2="167" stroke="#000000" stroke-width="3"></line>
+            <!-- Landing Gear -->
+            <line x1="264" y1="156" x2="254" y2="171" stroke="#000000" stroke-width="3"></line>
+            <line x1="308" y1="156" x2="318" y2="171" stroke="#000000" stroke-width="3"></line>
+            <line x1="246" y1="171" x2="326" y2="171" stroke="#000000" stroke-width="3"></line>
 
-            <line x1="621" y1="158" x2="621" y2="240" stroke="#555960" stroke-width="1.5"></line>
-            <line x1="627" y1="158" x2="627" y2="240" stroke="#555960" stroke-width="1.5"></line>
-            <line x1="621" y1="174" x2="627" y2="174" stroke="#555960" stroke-width="1"></line>
-            <line x1="621" y1="190" x2="627" y2="190" stroke="#555960" stroke-width="1"></line>
-            <line x1="621" y1="206" x2="627" y2="206" stroke="#555960" stroke-width="1"></line>
-            <line x1="621" y1="222" x2="627" y2="222" stroke="#555960" stroke-width="1"></line>
-            <line x1="621" y1="238" x2="627" y2="238" stroke="#555960" stroke-width="1"></line>
-            <line x1="614" y1="178" x2="634" y2="178" stroke="#555960" stroke-width="2"></line>
-            <line x1="614" y1="208" x2="634" y2="208" stroke="#555960" stroke-width="2"></line>
-            <line x1="614" y1="214" x2="634" y2="214" stroke="#555960" stroke-width="2"></line>
-            <circle cx="634" cy="178" r="4" fill="#CFB991" stroke="#000000" stroke-width="1"></circle>
-            <circle cx="634" cy="208" r="4" fill="#CFB991" stroke="#000000" stroke-width="1"></circle>
-            <circle cx="634" cy="214" r="4" fill="#CFB991" stroke="#000000" stroke-width="1"></circle>
-            <text x="582" y="148" fill="#000000" font-family="Helvetica Neue, Arial, sans-serif" font-size="12"
-              font-weight="700">Towers (4, 5, 10 m)</text>
+            <!-- UAS Sensor Payload Callout Box -->
+            <path d="M 316 138 L 340 138 L 340 114" stroke="#CFB991" stroke-width="1.5" stroke-dasharray="3,2"
+              fill="none"></path>
+            <circle cx="316" cy="138" r="2.5" fill="#CFB991"></circle>
+            <rect x="340" y="54" width="176" height="66" fill="#FFFFFF" stroke="#CFB991" stroke-width="1.5" rx="3"
+              ry="3"></rect>
+            <text x="350" y="71" fill="#000000" font-family="Helvetica Neue, Arial, sans-serif" font-size="11"
+              font-weight="800" letter-spacing="0.5">UAS SENSOR PAYLOAD</text>
+            <line x1="350" y1="76" x2="506" y2="76" stroke="#EBD99F" stroke-width="1"></line>
+            <text x="350" y="91" fill="#555960" font-family="Helvetica Neue, Arial, sans-serif" font-size="10"
+              font-weight="600">Gases: CO₂, H₂O, NO₂, O₃</text>
+            <text x="350" y="106" fill="#555960" font-family="Helvetica Neue, Arial, sans-serif" font-size="10"
+              font-weight="600">Met/Nav: T, RH, IMU</text>
 
-            <rect x="766" y="220" width="38" height="20" fill="#000000" stroke="#CFB991" stroke-width="2" rx="1" ry="1">
+            <!-- ==================== 4. TOWERS (4m, 5m, 10m) ==================== -->
+            <!-- Tower Structure -->
+            <line x1="626" y1="156" x2="626" y2="246" stroke="#555960" stroke-width="1.5"></line>
+            <line x1="632" y1="156" x2="632" y2="246" stroke="#555960" stroke-width="1.5"></line>
+            <line x1="626" y1="172" x2="632" y2="172" stroke="#555960" stroke-width="1"></line>
+            <line x1="626" y1="188" x2="632" y2="188" stroke="#555960" stroke-width="1"></line>
+            <line x1="626" y1="204" x2="632" y2="204" stroke="#555960" stroke-width="1"></line>
+            <line x1="626" y1="220" x2="632" y2="220" stroke="#555960" stroke-width="1"></line>
+            <line x1="626" y1="236" x2="632" y2="236" stroke="#555960" stroke-width="1"></line>
+            <!-- Tower Booms & Instrument Nodes -->
+            <line x1="619" y1="162" x2="639" y2="162" stroke="#555960" stroke-width="2"></line>
+            <line x1="619" y1="204" x2="639" y2="204" stroke="#555960" stroke-width="2"></line>
+            <line x1="619" y1="212" x2="639" y2="212" stroke="#555960" stroke-width="2"></line>
+            <circle cx="639" cy="162" r="3.5" fill="#CFB991" stroke="#000000" stroke-width="1"></circle>
+            <circle cx="639" cy="204" r="3.5" fill="#CFB991" stroke="#000000" stroke-width="1"></circle>
+            <circle cx="639" cy="212" r="3.5" fill="#CFB991" stroke="#000000" stroke-width="1"></circle>
+
+            <!-- Towers Callout Box -->
+            <path d="M 629 126 L 629 156" stroke="#CFB991" stroke-width="1.5" stroke-dasharray="3,2" fill="none"></path>
+            <circle cx="629" cy="156" r="2.5" fill="#CFB991"></circle>
+            <rect x="536" y="54" width="192" height="72" fill="#FFFFFF" stroke="#CFB991" stroke-width="1.5" rx="3"
+              ry="3"></rect>
+
+            <text x="546" y="71" fill="#000000" font-family="Helvetica Neue, Arial, sans-serif" font-size="11"
+              font-weight="800" letter-spacing="0.5">FLUX &amp; MET TOWERS</text>
+            <line x1="546" y1="76" x2="718" y2="76" stroke="#EBD99F" stroke-width="1"></line>
+
+            <text x="546" y="91" fill="#555960" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5"
+              font-weight="600">Levels: 4 m, 5 m, 10 m AGL</text>
+            <text x="546" y="104" fill="#555960" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5"
+              font-weight="600">Gases: CO₂, H₂O, VOCs, O₃</text>
+            <text x="546" y="117" fill="#555960" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5"
+              font-weight="600">EC: 3D wind, sonic T, fluxes</text>
+
+
+            <!-- ==================== 5. ZX300 CONTINUOUS WIND LIDAR ==================== -->
+            <!-- ZX300 Unit Base -->
+            <rect x="836" y="226" width="38" height="20" fill="#000000" stroke="#CFB991" stroke-width="2" rx="1" ry="1">
             </rect>
-            <line x1="785" y1="220" x2="785" y2="62" stroke="#555960" stroke-width="2" stroke-dasharray="4,4"></line>
-            <line x1="785" y1="220" x2="752" y2="68" stroke="#9D9795" stroke-width="1.5" stroke-dasharray="4,4"></line>
-            <line x1="785" y1="220" x2="818" y2="68" stroke="#9D9795" stroke-width="1.5" stroke-dasharray="4,4"></line>
-            <text x="724" y="56" fill="#000000" font-family="Helvetica Neue, Arial, sans-serif" font-size="12"
-              font-weight="800">ZX300 Wind Lidar (10–200 m)</text>
+            <text x="855" y="261" text-anchor="middle" fill="#000000" font-family="Helvetica Neue, Arial, sans-serif"
+              font-size="10" font-weight="700">ZX300 LIDAR</text>
+
+            <!-- Optical Sounding Beams (Dashed Cone) -->
+            <line x1="855" y1="226" x2="855" y2="132" stroke="#555960" stroke-width="2" stroke-dasharray="4,4"></line>
+            <line x1="855" y1="226" x2="815" y2="132" stroke="#9D9795" stroke-width="1.5" stroke-dasharray="4,4"></line>
+            <line x1="855" y1="226" x2="895" y2="132" stroke="#9D9795" stroke-width="1.5" stroke-dasharray="4,4"></line>
+            <circle cx="855" cy="132" r="2.5" fill="#CFB991"></circle>
+
+            <!-- ZX300 Callout Box -->
+            <rect x="742" y="54" width="194" height="76" fill="#FFFFFF" stroke="#CFB991" stroke-width="1.5" rx="3"
+              ry="3"></rect>
+            <text x="752" y="71" fill="#000000" font-family="Helvetica Neue, Arial, sans-serif" font-size="11"
+              font-weight="800" letter-spacing="0.5">ZX300 WIND LIDAR</text>
+            <line x1="752" y1="76" x2="926" y2="76" stroke="#EBD99F" stroke-width="1"></line>
+            <text x="752" y="91" fill="#555960" font-family="Helvetica Neue, Arial, sans-serif" font-size="10"
+              font-weight="600">Variables: WS &amp; WD</text>
+            <text x="752" y="104" fill="#555960" font-family="Helvetica Neue, Arial, sans-serif" font-size="9"
+              font-weight="600">Gates (10–200 m AGL):</text>
+            <text x="752" y="115" fill="#555960" font-family="Helvetica Neue, Arial, sans-serif" font-size="9"
+              font-weight="600">200, 180, 160, 140, 120, 100,</text>
+            <text x="752" y="125" fill="#555960" font-family="Helvetica Neue, Arial, sans-serif" font-size="9"
+              font-weight="600">80, 60, 38, 20, 10 m</text>
           </svg>
 
           <!-- ORTHOPHOTO STRIP -->
@@ -1518,7 +1750,7 @@
         </div>
 
         <!-- SECTION 4: VERTICAL PROFILES -->
-        <div class="section-card" style="display: flex; flex-direction: column; gap: 18pt;">
+        <div class="section-card" style="display: flex; flex-direction: column; gap: 10pt;">
           <div class="section-header" style="margin-bottom: 0;">
             <span class="section-num">04</span>
             <h2 class="section-title">ACRE VERTICAL PROFILES</h2>
@@ -1616,7 +1848,7 @@
           <div class="figure-card" id="fig-vertical-o3-theta" style="margin-top: 33pt;">
             <div class="figure-finding-title">
               <span class="fig-tag">ZX300 LiDAR · Residual Layer</span>
-              Subsidence &amp; Nocturnal Decoupling Trap Accumulated O<sub>3</sub> in the Residual Layer (2026-11-08)
+              ~100 m NBL Transition: Flattening &theta; &amp; Wind Shear (&part;U/&part;z &asymp; 0 to 201 m) + Modest Subsidence Indicate Residual-Layer O<sub>3</sub> (2026-11-08)
             </div>
 
             <!-- Side-by-Side Dual Image Grid -->
@@ -1624,42 +1856,59 @@
               style="display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; align-items: stretch;">
 
               <!-- Panel A -->
-              <div style="display: flex; flex-direction: column; gap: 10pt;">
+              <div style="display: flex; flex-direction: column; gap: 6pt; height: 100%;">
                 <div
-                  style="font-family: var(--font-display-cond); font-weight: 800; font-size: 15pt; color: var(--purdue-black); letter-spacing: 0.05em; text-transform: uppercase;">
+                  style="font-family: var(--font-display-cond); font-weight: 800; font-size: 16pt; color: var(--purdue-black); letter-spacing: 0.05em; text-transform: uppercase;">
                   <span style="color: var(--aged-gold); font-weight: 900;">(A)</span> Vertical O<sub>3</sub> &amp;
                   &theta; Profile (2026-11-08)
                 </div>
+                <div style="font-size: 15pt; line-height: 1.22; color: var(--steel-gray);">
+                  <strong>Stable NBL (&part;&theta;/&part;z &gt; 0)</strong> below ~100 m caps depleted surface O<sub>3</sub> (~20–24 ppb); <strong>&theta; flattens (&part;&theta;/&part;z &asymp; 0)</strong> aloft as O<sub>3</sub> rises (~30–35 ppb).
+                </div>
                 <div class="figure-img-wrap"
-                  style="height: 4.4in; background: #FFFFFF; border: 1px solid var(--steam-gray); border-radius: 4px;">
+                  style="height: 4.4in; margin-top: auto; background: #FFFFFF; border: 1px solid var(--steam-gray); border-radius: 4px;">
                   <img src="img/figures/vertical/2026_11_08_ascent_comparison_potential_temperature_c_o3.svg"
                     style="max-height: 4.3in; width: 95%; object-fit: contain;"
                     alt="Panel A: Vertical ascent profile of potential temperature and O3">
                 </div>
-                <div style="font-size: 14pt; line-height: 1.22; color: var(--steel-gray);">
-                  <strong>(A) Residual-Layer O<sub>3</sub> Reservoir:</strong> Stable thermal stratification
-                  (&part;&theta;/&part;z &gt; 0) isolates a high-O<sub>3</sub> residual layer aloft from dry deposition
-                  and NO titration in the shallow nocturnal surface layer.
-                </div>
               </div>
 
               <!-- Panel B -->
-              <div style="display: flex; flex-direction: column; gap: 10pt;">
+              <div style="display: flex; flex-direction: column; gap: 6pt; height: 100%;">
                 <div
-                  style="font-family: var(--font-display-cond); font-weight: 800; font-size: 15pt; color: var(--purdue-black); letter-spacing: 0.05em; text-transform: uppercase;">
-                  <span style="color: var(--aged-gold); font-weight: 900;">(B)</span> 3D Gate-Height Wind Vectors &amp;
-                  O<sub>3</sub> (2026-11-08)
+                  style="font-family: var(--font-display-cond); font-weight: 800; font-size: 16pt; color: var(--purdue-black); letter-spacing: 0.05em; text-transform: uppercase;">
+                  <span style="color: var(--aged-gold); font-weight: 900;">(B)</span> 3D Gate-Height Wind Vectors (11–201 m) &amp;
+                  O<sub>3</sub>
+                </div>
+                <div style="font-size: 15pt; line-height: 1.22; color: var(--steel-gray);">
+                  <strong>Wind shear attenuates above ~100 m (&part;U/&part;z &asymp; 0 to 201 m)</strong>; grey ZX300-only vectors above the <strong>120.7 m UAV max</strong> &amp; <strong>modest downward tilt (W &lt; 0)</strong> indicate subsidence.
                 </div>
                 <div class="figure-img-wrap"
-                  style="height: 4.4in; background: #FFFFFF; border: 1px solid var(--steam-gray); border-radius: 4px;">
-                  <img
-                    src="img/figures/vertical/20261108b_vp_mousetrap_3d_gate_height_wind_vectors_calibrated_o3_20261110_cire_t.svg"
-                    style="max-height: 4.3in; width: 100%; object-fit: contain;"
-                    alt="Panel B: 3D gate-height ZX300 LiDAR wind vectors and O3 over CIre GeoTIFF">
-                </div>
-                <div style="font-size: 14pt; line-height: 1.22; color: var(--steel-gray);">
-                  <strong>(B) Subsidence &amp; Transport:</strong> Gate-height ZX300 LiDAR (U, V, W) vectors (11–121
-                  m AGL) show downward vertical motion (subsidence) and upper-gate advection feeding the residual layer.
+                  style="height: 4.4in; margin-top: auto; background: #FFFFFF; border: 1px solid var(--steam-gray); border-radius: 4px;">
+                  <div style="position: relative; display: inline-block; max-width: 100%; max-height: 4.3in;">
+                    <img
+                      src="img/figures/vertical/20261108b_vp_mousetrap_3d_gate_height_wind_vectors_calibrated_o3_20261110_cire_t.svg"
+                      style="display: block; max-height: 4.3in; width: auto; max-width: 100%;"
+                      alt="Panel B: 3D gate-height ZX300 LiDAR wind vectors (11-201 m) and O3 over CIre GeoTIFF">
+                    <svg viewBox="0 0 784.645748 597.358125"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;"
+                      aria-hidden="true">
+                      <defs>
+                        <marker id="zx-sub-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+                          orient="auto-start-reverse">
+                          <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309" />
+                        </marker>
+                      </defs>
+                      <rect x="422" y="132" width="228" height="46" rx="6" fill="rgba(255,255,255,0.92)"
+                        stroke="#B45309" stroke-width="2" />
+                      <text x="536" y="151" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif"
+                        font-size="13.5" font-weight="800" fill="#111827">Modest downward tilt (W &lt; 0)</text>
+                      <text x="536" y="168" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif"
+                        font-size="12.5" font-weight="700" fill="#B45309">∂U/∂z ≈ 0 persists (100–201 m)</text>
+                      <line x1="536" y1="178" x2="517" y2="266" stroke="#B45309" stroke-width="2.2"
+                        stroke-dasharray="5,3" marker-end="url(#zx-sub-arrow)" />
+                    </svg>
+                  </div>
                 </div>
               </div>
 
@@ -1667,13 +1916,11 @@
 
             <!-- Consolidated Caption Block -->
             <div class="figure-caption" style="margin-top: 6pt;">
-              <strong>Subsidence &amp; Residual-Layer O<sub>3</sub> Accumulation:</strong> Combined MICETRAP
-              observations resolve how localized boundary-layer dynamics prevent ozone mixing.
-              <strong>(A) UAS Profiles</strong> capture a thermally decoupled boundary layer capping near-surface
-              O<sub>3</sub> depletion.
-              <strong>(B) ZX300 LiDAR Wind Vectors</strong> reveal gentle downward subsidence, forcing
-              O<sub>3</sub>-rich air to pool and accumulate in the residual layer aloft rather than mixing down to the
-              canopy interface.
+              <strong>Residual-Layer Evidence &amp; Extended LiDAR Context:</strong> While a ~100 m nocturnal boundary
+              layer (NBL) and thermal stratification alone cannot rule out a purely stratified NBL, the combined
+              flattening of potential temperature (<strong>(A)</strong>, &part;&theta;/&part;z &asymp; 0) and wind-speed
+              shear attenuation (<strong>(B)</strong>, &part;U/&part;z &asymp; 0) above ~100 (through 200 m) paired with elevated O<sub>3</sub> (~30–35 ppb vs. ~20–24 ppb near surface) and modest downward-tilted vectors
+              (W &lt; 0, gentle nocturnal subsidence), is consistent with a decoupled residual layer aloft.
             </div>
 
           </div>
@@ -1730,49 +1977,79 @@
       <!-- ===============================================================
              COLUMN 3: HORIZONTAL MAPPING, LIDAR, CONCLUSIONS & ACK
              =============================================================== -->
-      <section class="column column-divider-left">
+      <section class="column column-divider-left" style="gap: 0.12in;">
 
         <!-- SECTION 5: Horizontal PROFILES -->
-        <div class="section-card">
+        <div class="section-card" style="margin-bottom: 0.20in;">
           <div class="section-header">
             <span class="section-num">05</span>
             <h2 class="section-title">HORIZONTAL PROFILES</h2>
           </div>
 
           <!-- FIGURE 4: HORIZONTAL O3 + SENTERA NDRE -->
-          <div class="figure-card">
+          <div class="figure-card" id="fig-horizontal-transects">
             <div class="figure-finding-title">
               <span class="fig-tag">Horizontal Transects</span>
-              9 m AGL Flights Resolve Canopy-Scale O<sub>3</sub> Gradients (40–48 ppb) &amp; Diurnal CO<sub>2</sub>
-              Anti-Correlation
+              9 m AGL Surveys Resolve Canopy O<sub>3</sub>–CO<sub>2</sub> Diurnal Anti-Correlation Under Steady NNW Fetch
             </div>
 
-            <div class="figure-pair-weighted">
-              <div class="figure-img-wrap">
-                <img src="img/figures/horizontal/20261019a_hp_acre_calibrated_o3_over_trimmed_sentera_cire.svg"
-                  style="max-height: 7in; width: auto;" alt="Calibrated O3 over Trimmed Sentera CIre">
+            <div class="figure-pair-weighted" style="align-items: start; gap: 12pt;">
+              <!-- Panel A -->
+              <div style="display: flex; flex-direction: column; gap: 6pt;">
+                <div
+                  style="font-family: var(--font-display-cond); font-weight: 800; font-size: 16pt; color: var(--purdue-black); letter-spacing: 0.05em; text-transform: uppercase;">
+                  <span style="color: var(--aged-gold); font-weight: 900;">(A)</span> Spatial O<sub>3</sub> vs. CI<sub>re</sub> (2026-10-19)
+                </div>
+                <div style="font-size: 15pt; line-height: 1.22; color: var(--steel-gray);">
+                  <strong>40.0–47.5 ppb O<sub>3</sub></strong> over crop CI<sub>re</sub>; steady <strong>~3 kt NNW</strong>
+                  station winds (<strong>no resolved horizontal wind gradients</strong> across the ~400 m transect).
+                </div>
+                <div class="figure-img-wrap">
+                  <img src="img/figures/horizontal/20261019a_hp_acre_calibrated_o3_over_trimmed_sentera_cire.svg"
+                    style="max-height: 6.4in; width: auto;" alt="Calibrated O3 over Trimmed Sentera CIre">
+                </div>
               </div>
-              <div class="figure-img-wrap">
-                <img src="img/figures/horizontal/calibrated_o3_across_hp_flights.svg"
-                  style="max-height: 7in; width: auto;" alt="Calibrated O3 Across HP Flights">
+
+              <!-- Panel B -->
+              <div style="display: flex; flex-direction: column; gap: 6pt;">
+                <div
+                  style="font-family: var(--font-display-cond); font-weight: 800; font-size: 16pt; color: var(--purdue-black); letter-spacing: 0.05em; text-transform: uppercase;">
+                  <span style="color: var(--aged-gold); font-weight: 900;">(B)</span> Diurnal O<sub>3</sub> &amp; CO<sub>2</sub> Across 8 Flights
+                </div>
+                <div style="font-size: 15pt; line-height: 1.22; color: var(--steel-gray);">
+                  <strong>Nocturnal titration (~22 ppb O<sub>3</sub>) &amp; CO<sub>2</sub> buildup (~475 ppm)</strong>
+                  vs. well-mixed daytime flights (35–45 ppb O<sub>3</sub>; 378–420 ppm CO<sub>2</sub>).
+                </div>
+                <div class="figure-img-wrap">
+                  <div style="position: relative; display: inline-block; max-width: 100%;">
+                    <img src="img/figures/horizontal/calibrated_o3_across_hp_flights.svg"
+                      style="display: block; max-height: 6.4in; width: auto; max-width: 100%;"
+                      alt="Calibrated O3 Across HP Flights">
+                    <svg viewBox="0 0 777.729531 567.049976"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;"
+                      aria-hidden="true">
+                      <ellipse cx="464.36" cy="228" rx="34" ry="114" fill="rgba(30, 41, 59, 0.16)"
+                        stroke="#334155" stroke-width="2" stroke-dasharray="6,4" />
+                    </svg>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="figure-caption">
-              <strong>Canopy-Scale Heterogeneity:</strong> 8 surveys (32,110 points; 9.0 m AGL at 1 m/s) span 12.4–49.5
-              ppb O<sub>3</sub> across both ACRE sites, co-registered to Sentera 6X Chlorophyll Index - Red-Edge
-              (CI<sub>re</sub>) rasters.
-              <br><strong>Canopy Exchange:</strong> <em>Left:</em> 2026-10-19 @ ~16:00 EDT (9 m AGL) maps 40.0–47.5
-              ppb O<sub>3</sub> over crop NDRE with 1-min wind barbs. <em>Right:</em> Boxplots across 8 flights resolve
-              nocturnal O<sub>3</sub> titration (~22 ppb) and respiratory CO<sub>2</sub> buildup (~475 ppm) on
-              2026-11-09 20:10 EST, contrasting with well-mixed daytime conditions (35–45 ppb O<sub>3</sub>; 378–420 ppm
-              CO<sub>2</sub>).
+
+            <div class="figure-caption" style="margin-top: 6pt;">
+              <strong>Survey Scope &amp; Wind Context:</strong> 8 surveys (32,110 points; 9.0 m AGL at 1 m/s) span
+              12.4–49.5 ppb O<sub>3</sub> across both ACRE sites, co-registered to Sentera 6X Chlorophyll Index –
+              Red-Edge (CI<sub>re</sub>) rasters. In <strong>(A)</strong>, 1-min wind barbs are interpolated from 10 Hz 3D sonic anemometer data from MICETRAP site
+              (mean 3.2 kt from 166° SSE) to establish mean southerly fetch rather than
+              spatially resolved winds. In <strong>(B)</strong>, the night-grey oval highlights the nocturnal
+              2026-11-09 01:10–01:31 UTC (20:10 EST) O<sub>3</sub>–CO<sub>2</sub> anti-correlation.
             </div>
 
           </div>
         </div>
 
         <!-- LAKE MICHIGAN -->
-        <div class="section-card">
+        <div class="section-card" style="margin-bottom: 0.20in;">
           <div class="section-header">
             <span class="section-num">06</span>
             <h2 class="section-title">LAKE MICHIGAN VERTICAL PROFILES</h2>
@@ -1780,38 +2057,35 @@
           <div class="figure-card">
             <div class="figure-finding-title">
               <span class="fig-tag">WiscoDISCO-26 · Lake Breeze</span>
-              Onshore Lake-Breeze Passage Drives Surface Cooling &amp; Elevated O<sub>3</sub> Advection (2026-07-14)
+              Lake-Breeze Wind Shift Pulls High-O<sub>3</sub> Air Onshore (2026-07-15)
             </div>
-            <div style="display: flex; flex-direction: row; gap: 12pt; align-items: stretch; width: 100%;">
-              <div style="flex: 1 1 68%; display: flex; flex-direction: column; gap: 8pt; align-items: flex-start;">
-                <div class="figure-img-wrap" style="width: 100%; max-height: 2.7in;">
-                  <img src="img/figures/uwec/Ozone 07-14.png"
-                    style="width: 100%; max-height: 3.2in; object-fit: contain;"
-                    alt="2026-07-14 Vertical Ozone & Potential Temperature Profiles">
-                </div>
-                <div class="figure-img-wrap" style="width: 100%; max-height: 2.7in;">
-                  <img src="img/figures/lidar/2026_07_14_kenosha_wi_horizontal_wind_speed_wind_rose_by_flight_time.svg"
-                    style="width: 100%; max-height: 2.6in; object-fit: contain;"
-                    alt="2026-07-14 ZX300 Horizontal Wind Speed Profiles & Wind Roses">
-                </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; align-items: stretch; width: 100%;">
+              <div class="figure-img-wrap"
+                style="width: 100%; height: 3.3in; background: #FFFFFF; border: 1px solid var(--steam-gray); border-radius: 4px;">
+                <img src="img/figures/uwec/Ozone 07-15.png" style="width: 100%; max-height: 3.2in; object-fit: contain;"
+                  alt="2026-07-15 Vertical Ozone & Potential Temperature Profiles">
               </div>
-              <div class="figure-caption"
-                style="flex: 1 1 32%; display: flex; flex-direction: column; justify-content: center; margin-top: 0;">
-                Lake-Breeze Wind & Thermal Dynamics (Kenosha, WI): Top: Sequential UAV vertical profiles (08:50–17:00
-                CDT) capture transition from morning stratification (27.5 °C surface; 33 °C aloft at 11:20 CDT) to
-                cool
-                lake-breeze inflow (28.5–32 °C; 13:20–17:00 CDT), advecting an inland, elevated O3 plume (~55–68 ppb;
-                peak >80 m AGL at 17:00 CDT). Bottom: Co-located ZX300 LiDAR wind-speed profiles and wind roses
-                resolve
-                the corresponding onshore shift and low-level shear structure.
+              <div class="figure-img-wrap"
+                style="width: 100%; height: 3.3in; background: #FFFFFF; border: 1px solid var(--steam-gray); border-radius: 4px;">
+                <img src="img/figures/lidar/2026_07_15_kenosha_wi_horizontal_wind_speed_wind_rose_by_flight_time.svg"
+                  style="width: 100%; max-height: 3.2in; object-fit: contain;"
+                  alt="2026-07-15 ZX300 Horizontal Wind Speed Profiles & Wind Roses">
               </div>
+            </div>
+            <div class="figure-caption" style="margin-top: 8pt;">
+              <strong>Lake-Breeze Wind Shift &amp; Onshore O<sub>3</sub> Advection (Kenosha, WI · 2026-07-15):</strong>
+              <em>Left:</em> Sequential UAV vertical profiles (09:00, 11:05, 13:10 CDT) resolve the coastal thermal and
+              O<sub>3</sub> evolution across the morning-to-midday boundary layer. <em>Right:</em> Co-located ZX300
+              LiDAR
+              wind-speed profiles and inset wind roses capture the lake-breeze passage as winds shift from west to east
+              (offshore to onshore), pulling elevated O<sub>3</sub> concentrations from over Lake Michigan onto shore.
             </div>
           </div>
         </div>
 
 
         <!-- SECTION 7: CONCLUSIONS & FUTURE WORK -->
-        <div class="section-card">
+        <div class="section-card" style="margin-bottom: 0.20in;">
           <div class="section-header">
             <span class="section-num">07</span>
             <h2 class="section-title">Conclusions &amp; Future Work</h2>
@@ -1828,24 +2102,24 @@
               nocturnal surface titration (ΔO<sub>3</sub> up to +18.2 ppb), and
               subsidence-capped residual-layer O<sub>3</sub> accumulation, while 9 m AGL transects over Sentera 6X
               CI<sub>re</sub> imagery resolve canopy-scale O<sub>3</sub>–CO<sub>2</sub> anti-correlation.</li>
-            <li><strong>Future Work:</strong> Electrically/mechanically isolate the LI-840 (with inlet lag/drying
-              corrections), assimilate O-ACES NO<sub>2</sub> profiles with tower eddy-covariance fluxes, fuse
-              Sentera 6X thermal/CI<sub>re</sub> rasters to partition stomatal vs. non-stomatal O<sub>3</sub> sinks,
-              and leverage 3D UAS gradients to evaluate sub-grid vertical mixing and horizontal advection
-              parameterizations in regional air quality models.</li>
+            <li><strong>Future Work:</strong> Incorporate CO<sub>2</sub> to understand stomatal uptake &middot;
+              assimilate O-ACES NO<sub>2</sub> profiles with tower eddy-covariance fluxes &middot; fuse
+              Sentera 6X thermal/CI<sub>re</sub> rasters to partition stomatal vs. non-stomatal O<sub>3</sub> sinks
+              &middot; scale and deploy this methodology to the FARMSTEAD field campaign to evalaute canopy exchange
+              over multiple plots of different crops
           </ul>
         </div>
 
 
 
         <!-- SECTION 7: REFERENCES -->
-        <div class="section-card" id="section-references">
+        <div class="section-card" id="section-references" style="margin-bottom: 0;">
           <div class="section-header">
             <span class="section-num">08</span>
             <h2 class="section-title">References</h2>
           </div>
 
-          <div class="ref-text" style="display:flex; flex-direction:column; gap:4pt;">
+          <div class="ref-text" style="display:flex; flex-direction:column; gap:3pt; font-size:11pt; line-height:1.18;">
 
             <div class="reference-item" id="ref-1">
               <span class="reference-num">[1]</span>
