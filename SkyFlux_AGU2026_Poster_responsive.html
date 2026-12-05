@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyFlux AGU Research Showcase — Multi-Platform UAS & LiDAR Profiling</title>
+
+  <!-- MathJax Configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        ignoreHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- Google Fonts for Web-Safe Academic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700;800&family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================================
+       PURDUE BRAND COLOR SYSTEM & DESIGN TOKENS
+       ========================================================================= */
+    :root {
+      --purdue-black: #000000;
+      --boilermaker-gold: #CFB991;
+      --purdue-white: #FFFFFF;
+      --aged-gold: #8E6F3E;
+      --rush-gold: #DAAA00;
+      --field-gold: #DDB945;
+      --dust-gold: #EBD99F;
+      --steel-gray: #555960;
+      --cool-gray: #6F727B;
+      --railway-gray: #9D9795;
+      --steam-gray: #C4BFC0;
+      --soft-tint: #FAF8F4;
+      --card-bg: #FFFFFF;
+      --border-subtle: #E2DDD5;
+
+      /* Responsive Typography Stacks */
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: 'Source Serif 4', Georgia, serif;
+      --font-display-cond: 'Oswald', 'Impact', sans-serif;
+      --font-mono: 'Source Code Pro', 'Courier New', monospace;
+
+      --max-width: 1440px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: #F4F1EA;
+      color: var(--purdue-black);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* Container holding the web publication */
+    .web-wrapper {
+      width: 100%;
+      max-width: var(--max-width);
+      background: var(--purdue-white);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================================
+       HEADER SECTION
+       ========================================================================= */
+    .poster-header {
+      position: relative;
+      background: var(--purdue-black);
+      color: var(--purdue-white);
+      padding: 2.2rem 2rem 1.8rem 2rem;
+      border-bottom: 6px solid var(--boilermaker-gold);
+      overflow: hidden;
+    }
+
+    /* Purdue 77 deg angular graphic styling */
+    .poster-header::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      right: 15%;
+      width: 140px;
+      height: 140%;
+      background: rgba(207, 185, 145, 0.08);
+      transform: skewX(-13deg);
+      pointer-events: none;
+    }
+    .poster-header::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      right: 10%;
+      width: 40px;
+      height: 140%;
+      background: rgba(207, 185, 145, 0.14);
+      transform: skewX(-13deg);
+      pointer-events: none;
+    }
+
+    .header-top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .header-branding-tag {
+      font-family: var(--font-display-cond);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--boilermaker-gold);
+      font-size: 0.95rem;
+    }
+
+    .header-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .emphasis-pill-dark {
+      font-family: var(--font-display-cond);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--purdue-black);
+      background: var(--boilermaker-gold);
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .placeholder-badge-dark {
+      font-family: var(--font-display-cond);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dust-gold);
+      border: 1px dashed var(--rush-gold);
+      background: rgba(218, 170, 0, 0.12);
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .poster-title {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--purdue-white);
+      text-align: left;
+      margin: 0.5rem 0 1rem 0;
+    }
+
+    .title-gold-rule {
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--boilermaker-gold) 0%, rgba(207, 185, 145, 0.2) 100%);
+      margin-bottom: 1.2rem;
+    }
+
+    .authors-block {
+      font-size: clamp(1.0rem, 1.4vw, 1.25rem);
+      font-weight: 600;
+      color: var(--dust-gold);
+      line-height: 1.4;
+      margin-bottom: 0.5rem;
+    }
+
+    .authors-block sup {
+      color: var(--rush-gold);
+      font-size: 0.75em;
+      font-weight: 700;
+    }
+
+    .affiliations-block {
+      font-family: var(--font-serif);
+      font-size: clamp(0.85rem, 1.1vw, 1.0rem);
+      color: var(--steam-gray);
+      line-height: 1.45;
+    }
+
+    .affiliations-block sup {
+      color: var(--boilermaker-gold);
+      font-size: 0.75em;
+    }
+
+    /* =========================================================================
+       STICKY SUB-NAVIGATION BAR (WEB ONLY)
+       ========================================================================= */
+    .web-nav {
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      background: #111111;
+      border-bottom: 2px solid var(--boilermaker-gold);
+      display: flex;
+      overflow-x: auto;
+      padding: 0.5rem 1.5rem;
+      gap: 1.25rem;
+      scrollbar-width: thin;
+    }
+
+    .web-nav a {
+      color: var(--dust-gold);
+      font-family: var(--font-display-cond);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 6px;
+      transition: color 0.15s ease;
+    }
+
+    .web-nav a:hover,
+    .web-nav a:focus {
+      color: var(--purdue-white);
+      border-bottom: 2px solid var(--boilermaker-gold);
+    }
+
+    /* =========================================================================
+       RESPONSIVE MULTI-COLUMN CONTENT GRID
+       ========================================================================= */
+    .poster-body {
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    /* Tablet & Medium Screens: 2 Columns */
+    @media (min-width: 900px) {
+      .poster-body {
+        grid-template-columns: 1fr 1fr;
+        padding: 2.5rem;
+      }
+      .col-span-full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Large Screens: 3 Columns (Mirroring conference poster flow) */
+    @media (min-width: 1280px) {
+      .poster-body {
+        grid-template-columns: 1fr 1.08fr 1fr;
+        gap: 2.2rem;
+      }
+      .column-divider-left {
+        border-left: 1px solid var(--border-subtle);
+        padding-left: 2rem;
+      }
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* =========================================================================
+       SECTION CARDS & SCIENTIFIC BOXES
+       ========================================================================= */
+    .section-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 2px solid var(--purdue-black);
+      padding-bottom: 0.35rem;
+    }
+
+    .section-num {
+      font-family: var(--font-display-cond);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.05em;
+      color: var(--purdue-black);
+      background: var(--boilermaker-gold);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--purdue-black);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .body-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .body-list li {
+      position: relative;
+      padding-left: 1.35rem;
+      font-size: 1.0rem;
+      line-height: 1.45;
+      color: #242424;
+    }
+
+    .body-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--aged-gold);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .body-list strong {
+      color: var(--purdue-black);
+    }
+
+    /* Equation Callout Box */
+    .equation-box {
+      background-color: var(--soft-tint);
+      border-left: 4px solid var(--aged-gold);
+      border: 1px solid var(--dust-gold);
+      border-left-width: 4px;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.75rem;
+      overflow-x: auto;
+    }
+
+    .equation-box .eq-label {
+      font-family: var(--font-display-cond);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--steel-gray);
+      margin-bottom: 0.25rem;
+      font-weight: 700;
+    }
+
+    /* Research Questions Callout Box */
+    .rq-box {
+      background: var(--soft-tint);
+      border-left: 5px solid var(--aged-gold);
+      border-top: 1px solid var(--boilermaker-gold);
+      border-right: 1px solid var(--boilermaker-gold);
+      border-bottom: 1px solid var(--boilermaker-gold);
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .rq-label {
+      font-family: var(--font-display-cond);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--aged-gold);
+    }
+
+    .rq-item {
+      font-size: 0.95rem;
+      line-height: 1.4;
+      color: #1e293b;
+    }
+
+    .rq-item b {
+      color: var(--aged-gold);
+    }
+
+    /* =========================================================================
+       HARDWARE / PAYLOAD TABLES & FIGURES
+       ========================================================================= */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .payload-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      text-align: left;
+    }
+
+    .payload-table th {
+      background: var(--purdue-black);
+      color: var(--dust-gold);
+      font-family: var(--font-display-cond);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--boilermaker-gold);
+    }
+
+    .payload-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: #1a1a1a;
+      vertical-align: top;
+    }
+
+    .payload-table tr:nth-child(even) td {
+      background: var(--soft-tint);
+    }
+
+    /* Scientific Figure Cards */
+    .figure-card {
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--purdue-black);
+      background: var(--purdue-white);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .figure-finding-title {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1.05rem;
+      line-height: 1.3;
+      color: var(--purdue-black);
+    }
+
+    .figure-finding-title .fig-tag {
+      font-family: var(--font-display-cond);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--aged-gold);
+      margin-right: 0.4rem;
+    }
+
+    .figure-img-wrap {
+      width: 100%;
+      background: #FFFFFF;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+    }
+
+    .figure-img-wrap img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .figure-pair-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 600px) {
+      .figure-pair-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .figure-caption {
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: var(--steel-gray);
+      border-top: 1px solid var(--boilermaker-gold);
+      padding-top: 0.5rem;
+    }
+
+    .figure-caption strong {
+      color: var(--purdue-black);
+    }
+
+    /* Leaflet Regional Map Card */
+    #regional-map-container {
+      width: 100%;
+      height: 260px;
+      position: relative;
+      background: #1a1e24;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    #poster-leaflet-map {
+      width: 100%;
+      height: 100%;
+    }
+
+    .poster-star-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.4));
+    }
+
+    .leaflet-tooltip.poster-site-label {
+      background-color: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid #1e293b;
+      border-radius: 4px;
+      padding: 3px 6px;
+      color: #0f172a;
+      font-family: var(--font-sans);
+      line-height: 1.2;
+    }
+
+    .poster-site-label .p-site-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .poster-site-label .p-site-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    /* Campaign Deployment Tiles */
+    .campaign-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .campaign-summary-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .campaign-tile {
+      background: var(--soft-tint);
+      border: 1px solid var(--dust-gold);
+      border-left: 4px solid var(--aged-gold);
+      padding: 0.85rem 1rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .campaign-tile h3 {
+      font-family: var(--font-display-cond);
+      font-size: 1.2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--purdue-black);
+      margin-bottom: 0.2rem;
+    }
+
+    .campaign-tile .date-loc {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--aged-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .campaign-tile p {
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #1e293b;
+    }
+
+    /* SVG Schematic Styling */
+    .svg-schematic {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--boilermaker-gold);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+    }
+
+    /* References & Acknowledgments */
+    .ref-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      line-height: 1.35;
+      color: var(--steel-gray);
+    }
+
+    .ref-item {
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
+    }
+
+    .ref-item .num {
+      font-family: var(--font-display-cond);
+      font-weight: 700;
+      color: var(--aged-gold);
+      background: rgba(142, 111, 62, 0.12);
+      padding: 1px 5px;
+      border-radius: 2px;
+      font-size: 0.8rem;
+    }
+
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    .poster-footer {
+      background: var(--purdue-black);
+      color: var(--steam-gray);
+      padding: 1.5rem 2rem;
+      border-top: 4px solid var(--boilermaker-gold);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .poster-footer strong {
+      color: var(--boilermaker-gold);
+    }
+
+    .footer-support {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       FULL-SCREEN FIGURE LIGHTBOX MODAL (FOR DETAILED VECTORS/SVGS)
+       ========================================================================= */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content-wrap {
+      max-width: 95vw;
+      max-height: 92vh;
+      background: #FFFFFF;
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      position: relative;
+      overflow: auto;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: var(--purdue-black);
+      color: #FFFFFF;
+      border: 1px solid var(--boilermaker-gold);
+      padding: 6px 12px;
+      cursor: pointer;
+      font-family: var(--font-display-cond);
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+    }
+
+    /* =========================================================================
+       PRINT STYLE SHEET OVERRIDES (Allows 44" x 44" Physical Output)
+       ========================================================================= */
+    @page {
+      size: 44in 44in;
+      margin: 0;
+    }
+    @media print {
+      .web-nav, .modal-overlay {
+        display: none !important;
+      }
+      body, html {
+        background: #FFFFFF !important;
+      }
+      .web-wrapper {
+        width: 44in !important;
+        max-width: none !important;
+        box-shadow: none !important;
+      }
+      .poster-body {
+        display: grid !important;
+        grid-template-columns: 1fr 1.08fr 1fr !important;
+        gap: 0.36in !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="web-wrapper">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="poster-header" id="header">
+    <div class="header-top-bar">
+      <div class="header-branding-tag">
+        Purdue University · SATT &amp; EAPS Atmospheric Science
+      </div>
+      <div class="header-meta-badges">
+        <span class="emphasis-pill-dark">AGU Fall Meeting 2026</span>
+        <span class="placeholder-badge-dark">[A13U-0407 | nathanrose@purdue.edu]</span>
+      </div>
+    </div>
+
+    <h1 class="poster-title">
+      Multi-Platform UAS and Wind LiDAR Observations of Ozone, Trace Gases, and Boundary-Layer Dynamics Across Cropland and Coastal Lake-Breeze Regimes
+    </h1>
+
+    <div class="title-gold-rule"></div>
+
+    <div class="authors-block">
+      Nathan T. Rose<sup>1,2</sup>, Michael P. Vermeuel<sup>2</sup>, Patricia A. Cleary<sup>3</sup>, Caroline C. Womack<sup>4,5</sup>, Sonia Wharton<sup>6</sup>, Carter B. Swenson<sup>2</sup>, Tim M. Day<sup>3</sup>, Daniel A. Hernandez-Tejeda<sup>3</sup>, Todd C. O’Connor<sup>3</sup>, Eric Oberg<sup>3</sup>
+    </div>
+
+    <div class="affiliations-block">
+      <sup>1</sup>Purdue University School of Aviation &amp; Transportation Technology ·
+      <sup>2</sup>Purdue Dept. of Earth, Atmospheric, and Planetary Sciences ·
+      <sup>3</sup>Univ. of Wisconsin–Eau Claire, Chemistry &amp; Biochemistry ·
+      <sup>4</sup>CIRES, Univ. of Colorado ·
+      <sup>5</sup>NOAA Chemical Sciences Laboratory ·
+      <sup>6</sup>Lawrence Livermore National Laboratory
+    </div>
+  </header>
+
+  <!-- ==================== STICKY NAV ==================== -->
+  <nav class="web-nav" aria-label="Poster Sections">
+    <a href="#sec-motivation">01 Motivation</a>
+    <a href="#sec-payload">02 SkyFlux UAS</a>
+    <a href="#sec-campaigns">03 Campaigns</a>
+    <a href="#sec-vertical">04 Vertical Profiles</a>
+    <a href="#sec-horizontal">05 Horizontal Transects</a>
+    <a href="#sec-lakebreeze">06 Lake Breeze</a>
+    <a href="#sec-conclusions">07 Conclusions</a>
+    <a href="#sec-references">08 References</a>
+  </nav>
+
+  <!-- ==================== BODY CONTENT ==================== -->
+  <main class="poster-body">
+
+    <!-- ========== COLUMN 1: SCOPE & PAYLOAD ARCHITECTURE ========== -->
+    <div class="column">
+      
+      <!-- Section 1: Motivation -->
+      <section class="section-card" id="sec-motivation">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2 class="section-title">Motivation &amp; Scope</h2>
+        </div>
+
+        <div class="equation-box">
+          <div class="eq-label">Boundary-Layer Scalar Conservation Equation</div>
+          $$\frac{\partial c}{\partial t} + u_j \frac{\partial c}{\partial x_j} = -\frac{\partial \langle w'c' \rangle}{\partial z} + S_{\text{chem}} + S_{\text{bio}}$$
+        </div>
+
+        <ul class="body-list">
+          <li>
+            <strong>The Scalar Budget Dilemma:</strong> Surface $O_3$, $NO_2$, and $CO_2$ concentrations reflect a coupled interplay of vertical mixing, horizontal advection, and local sources/sinks that cannot be decoupled from single-height tower measurements alone.
+          </li>
+          <li>
+            <strong>The Observational Gap:</strong> Conventional towers enforce assumptions of horizontal homogeneity. While UAS vertical profiling (up to 121 m AGL) isolates vertical transport, empirical datasets assessing microscale horizontal gradients between distinct tower footprints remain scarce.
+          </li>
+          <li>
+            <strong>SkyFlux Scope:</strong> Co-deploying vertical soundings and 9 m AGL horizontal transects to resolve local advection and close the scalar budget.
+          </li>
+        </ul>
+
+        <div class="rq-box">
+          <div class="rq-label">Core Research Questions</div>
+          <div class="rq-item">
+            <b>RQ1 (Vertical Coupling):</b> To what extent does nocturnal stratification decouple surface fluxes from the 0–121 m AGL atmospheric interface?
+          </div>
+          <div class="rq-item">
+            <b>RQ2 (Horizontal Gradients):</b> Can 9 m horizontal UAS trace gas mapping resolve the microscale advective gradients separating tower footprints?
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Platform & Payload -->
+      <section class="section-card" id="sec-payload">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title">SkyFlux UAS Platform</h2>
+        </div>
+
+        <div class="table-container">
+          <table class="payload-table">
+            <thead>
+              <tr>
+                <th>Instrument</th>
+                <th>Measurement / Principle</th>
+                <th style="text-align:right;">Sampling Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Aurelia X6 MAX</strong></td>
+                <td>Heavy-lift Hexacopter · 15.57 kg MTOW</td>
+                <td style="text-align:right;">Cube Orange+</td>
+              </tr>
+              <tr>
+                <td><strong>2B Tech POM</strong></td>
+                <td>Ozone ($O_3$) · UV Absorption (254 nm)</td>
+                <td style="text-align:right;">0.1 Hz</td>
+              </tr>
+              <tr>
+                <td><strong>LI-COR LI-840</strong></td>
+                <td>$CO_2$ &amp; $H_2 O$ · Non-Dispersive IR (NDIR)</td>
+                <td style="text-align:right;">2 Hz</td>
+              </tr>
+              <tr>
+                <td><strong>InterMet iMet-XQ2</strong></td>
+                <td>$P, T, RH$ &amp; GPS · Bead Thermistor / Cap.</td>
+                <td style="text-align:right;">1 Hz</td>
+              </tr>
+              <tr>
+                <td><strong>OACES Spectrometer</strong></td>
+                <td>$NO_2$ · Broadband Cavity-Enhanced</td>
+                <td style="text-align:right;">~1 Hz</td>
+              </tr>
+              <tr>
+                <td><strong>ZX300 Wind LiDAR</strong></td>
+                <td>Ground Doppler Wind Gates (10–200 m)</td>
+                <td style="text-align:right;">1 Hz</td>
+              </tr>
+              <tr>
+                <td><strong>Sentera 6X Pro</strong></td>
+                <td>$CI_{\text{re}}$ RedEdge / Multispectral GeoTIFF</td>
+                <td style="text-align:right;">Spatial Raster</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Master Logger Wiring SVG Component -->
+        <div class="figure-card">
+          <div class="figure-finding-title">
+            <span class="fig-tag">Architecture</span>
+            Teensy 4.1 Master Logger &amp; Power Regulation Schematic
+          </div>
+          <div class="figure-img-wrap">
+            <svg class="svg-schematic" viewBox="0 0 960 424" xmlns="http://www.w3.org/2000/svg">
+              <rect width="960" height="424" rx="4" fill="#FFFFFF"></rect>
+              <rect x="0" y="0" width="960" height="34" fill="#000000"></rect>
+              <text x="18" y="23" fill="#CFB991" font-family="'Oswald', Impact, sans-serif" font-size="15" font-weight="700" letter-spacing="1.5">
+                SKYFLUX SENSOR PAYLOAD WIRING (TEENSY 4.1 MASTER LOGGER)
+              </text>
+              <rect x="14" y="44" width="932" height="368" fill="#FAF8F4" stroke="#CFB991" stroke-width="1.5" rx="3"></rect>
+              
+              <!-- Teensy 4.1 Central Controller -->
+              <rect x="366" y="60" width="228" height="258" rx="4" fill="#000000" stroke="#CFB991" stroke-width="2.5"></rect>
+              <rect x="366" y="60" width="228" height="28" fill="#CFB991"></rect>
+              <text x="480" y="79" text-anchor="middle" fill="#000000" font-family="'Oswald', sans-serif" font-size="14" font-weight="700">TEENSY 4.1 CONTROLLER</text>
+              <text x="480" y="104" text-anchor="middle" fill="#EBD99F" font-size="11" font-weight="600">ARM Cortex-M7 @ 600 MHz</text>
+              <rect x="380" y="284" width="200" height="24" rx="2" fill="#555960"></rect>
+              <text x="480" y="300" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">BUILTIN_SDCARD → master_log.csv</text>
+
+              <!-- Left Side: GPS & POM -->
+              <rect x="28" y="75" width="210" height="85" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"></rect>
+              <rect x="28" y="75" width="210" height="22" fill="#000000"></rect>
+              <text x="36" y="90" fill="#CFB991" font-family="'Oswald', sans-serif" font-size="12" font-weight="700">GPS RECEIVER (Serial2)</text>
+              <text x="36" y="112" fill="#000000" font-size="11" font-weight="700">TinyGPS++ · 38400 Baud</text>
+              <text x="36" y="128" fill="#555960" font-size="10">10 Hz Epoch Clock Sync</text>
+              <line x1="238" y1="117" x2="366" y2="117" stroke="#000000" stroke-width="2"></line>
+
+              <rect x="28" y="185" width="210" height="85" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"></rect>
+              <rect x="28" y="185" width="210" height="22" fill="#000000"></rect>
+              <text x="36" y="200" fill="#CFB991" font-family="'Oswald', sans-serif" font-size="12" font-weight="700">2B TECH POM O3 (Serial3)</text>
+              <text x="36" y="222" fill="#000000" font-size="11" font-weight="700">RS-232 ↔ MAX3232</text>
+              <text x="36" y="238" fill="#555960" font-size="10">O3 (ppb), Cell T, P, Flow</text>
+              <line x1="238" y1="227" x2="366" y2="227" stroke="#000000" stroke-width="2"></line>
+
+              <!-- Right Side: LI-840 & iMet -->
+              <rect x="720" y="75" width="210" height="85" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"></rect>
+              <rect x="720" y="75" width="210" height="22" fill="#000000"></rect>
+              <text x="728" y="90" fill="#CFB991" font-family="'Oswald', sans-serif" font-size="12" font-weight="700">LI-COR LI-840 (Serial6)</text>
+              <text x="728" y="112" fill="#000000" font-size="11" font-weight="700">XML Stream · 9600 Baud</text>
+              <text x="728" y="128" fill="#555960" font-size="10">CO2 / H2O Concentration</text>
+              <line x1="594" y1="117" x2="720" y2="117" stroke="#000000" stroke-width="2"></line>
+
+              <rect x="720" y="185" width="210" height="85" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"></rect>
+              <rect x="720" y="185" width="210" height="22" fill="#000000"></rect>
+              <text x="728" y="200" fill="#CFB991" font-family="'Oswald', sans-serif" font-size="12" font-weight="700">iMet-XQ2 MET SENSOR</text>
+              <text x="728" y="222" fill="#000000" font-size="11" font-weight="700">Teensy USB Host (5V)</text>
+              <text x="728" y="238" fill="#555960" font-size="10">P, T, RH Fast Response</text>
+              <line x1="594" y1="227" x2="720" y2="227" stroke="#555960" stroke-width="2"></line>
+
+              <!-- Power Bus Footer inside SVG -->
+              <rect x="14" y="338" width="932" height="74" fill="#8E6F3E" opacity="0.15"></rect>
+              <line x1="14" y1="338" x2="946" y2="338" stroke="#8E6F3E" stroke-width="1.5"></line>
+              <text x="32" y="362" fill="#000000" font-family="'Oswald', sans-serif" font-size="12" font-weight="700" letter-spacing="1">
+                PARALLEL BATTERY &amp; SHORE POWER BUS: 24V (LI-840) · 12V (POM O3) · 5V (Teensy / iMet) · 3.3V Logic
+              </text>
+              <text x="32" y="388" fill="#555960" font-size="10.5">
+                Hot-swap shore power architecture enables continuous zero/span calibration sequences without dropping master logger clock synchronization.
+              </text>
+            </svg>
+          </div>
+          <div class="figure-caption">
+            <strong>Unified Master Logging Bus:</strong> Hardware architecture synchronizes asynchronous NDIR $CO_2$, UV $O_3$, and meteorological streams to microsecond-resolved GPS time tags on a single FAT32 SD card.
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ========== COLUMN 2: FIELD SITES & VERTICAL PROFILES ========== -->
+    <div class="column column-divider-left">
+
+      <!-- Section 3: Sites -->
+      <section class="section-card" id="sec-campaigns">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2 class="section-title">Field Campaigns &amp; Sites</h2>
+        </div>
+
+        <div id="regional-map-container">
+          <div id="poster-leaflet-map"></div>
+        </div>
+
+        <div class="campaign-summary-grid">
+          <div class="campaign-tile">
+            <h3>WiscoDISCO-26</h3>
+            <div class="date-loc">Kenosha, WI (Jul 13–15, 2026)</div>
+            <p>
+              <strong>11 Sorties (≤121 m AGL):</strong> Focused on Lake Michigan shoreline breeze front dynamics, urban plume advection, and shallow marine boundary layer thermal stratification. Co-located with a 4 m reference tower and ZX300 LiDAR.
+            </p>
+          </div>
+          <div class="campaign-tile">
+            <h3>MICETRAP</h3>
+            <div class="date-loc">Purdue ACRE, IN (Oct–Nov 2026)</div>
+            <p>
+              <strong>15 Sorties:</strong> 7 vertical profiles + 8 horizontal transects (9 m AGL) across intensive crop plots. Co-located with 5 m and 10 m eddy covariance flux towers, continuous wind LiDAR, and Sentera 6X multispectral mapping.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Vertical Profiles -->
+      <section class="section-card" id="sec-vertical">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2 class="section-title">Vertical ABL Profiling</h2>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-finding-title">
+            <span class="fig-tag">Diurnal Soundings</span>
+            Diurnal Transition &amp; Strong Nocturnal Ozone Depletion (0–121 m)
+          </div>
+          <div class="figure-img-wrap">
+            <img src="img/figures/vertical/campaign_vertical_o3_profiles_chronological_day_night_seasonal_progression.svg" alt="Vertical O3 diurnal evolution profiles" />
+          </div>
+          <div class="figure-caption">
+            <strong>Boundary Layer Stratification (5 m Bins, Mean ± 1 SD):</strong> Chronological soundings at Purdue ACRE capture well-mixed convective boundary layers during afternoon flights ($Elev > 15^\circ$), contrasted by pronounced nocturnal ground titration ($\Delta O_3 \approx 18.2\text{ ppb}$ between surface and 121 m ceiling).
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-finding-title">
+            <span class="fig-tag">LiDAR Coupling</span>
+            Coupled Potential Temp ($\theta$) &amp; ZX300 3D Wind Shear
+          </div>
+          <div class="figure-pair-grid">
+            <div class="figure-img-wrap">
+              <img src="img/figures/vertical/2026_11_08_ascent_comparison_potential_temperature_c_o3.svg" alt="Potential temperature vs O3 vertical profile" />
+            </div>
+            <div class="figure-img-wrap">
+              <img src="img/figures/vertical/20261108b_vp_mousetrap_3d_gate_height_wind_vectors_calibrated_o3_20261110_cire_t.svg" alt="3D Gate-Height LiDAR Wind Vectors" />
+            </div>
+          </div>
+          <div class="figure-caption">
+            <strong>Decoupled Residual Layer Aloft:</strong> A flattening potential temperature gradient ($\partial\theta/\partial z \approx 0$) and vanishing wind shear ($\partial U/\partial z \approx 0$) above ~100 m confirm that enriched ozone aloft is decoupled from the surface nocturnal boundary layer.
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ========== COLUMN 3: TRANSECTS, LAKE BREEZE & SYNTHESIS ========== -->
+    <div class="column column-divider-left">
+
+      <!-- Section 5: Horizontal Profiles -->
+      <section class="section-card" id="sec-horizontal">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <h2 class="section-title">Horizontal Transects</h2>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-finding-title">
+            <span class="fig-tag">Canopy Mapping</span>
+            9 m AGL Surveys Resolve Microscale $O_3$–$CO_2$ Anti-Correlation
+          </div>
+          <div class="figure-pair-grid">
+            <div class="figure-img-wrap">
+              <img src="img/figures/horizontal/20261019a_hp_acre_calibrated_o3_over_trimmed_sentera_cire.svg" alt="Horizontal O3 transect overlaid on Sentera CIre raster" />
+            </div>
+            <div class="figure-img-wrap">
+              <img src="img/figures/horizontal/calibrated_o3_across_hp_flights.svg" alt="Diurnal O3 and CO2 variation across horizontal flights" />
+            </div>
+          </div>
+          <div class="figure-caption">
+            <strong>Canopy Flux Dynamics:</strong> 8 repeated low-altitude surveys (32,110 points at 9 m AGL) georeferenced over Sentera $CI_{\text{re}}$ rasters uncover distinct microscale nocturnal titration (~22 ppb $O_3$ paired with ~475 ppm $CO_2$ buildup) versus uniform daytime mixing.
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Lake Breeze Profiles -->
+      <section class="section-card" id="sec-lakebreeze">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <h2 class="section-title">Lake Michigan Shoreline Dynamics</h2>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-finding-title">
+            <span class="fig-tag">WiscoDISCO-26</span>
+            Lake-Breeze Frontal Passage Pulls High-$O_3$ Air Onshore
+          </div>
+          <div class="figure-pair-grid">
+            <div class="figure-img-wrap">
+              <img src="img/figures/uwec/Ozone 07-15.png" alt="Vertical O3 profiles at Kenosha shoreline" />
+            </div>
+            <div class="figure-img-wrap">
+              <img src="img/figures/lidar/2026_07_15_kenosha_wi_horizontal_wind_speed_wind_rose_by_flight_time.svg" alt="LiDAR wind speed profiles and wind roses" />
+            </div>
+          </div>
+          <div class="figure-caption">
+            <strong>Frontal Penetration:</strong> Sequential UAS soundings and co-located LiDAR roses capture the wind shift from offshore (westerly) to onshore (easterly), driving high-ozone marine air (>65 ppb) inland across Chiwaukee Prairie.
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Conclusions -->
+      <section class="section-card" id="sec-conclusions">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <h2 class="section-title">Conclusions &amp; Next Steps</h2>
+        </div>
+
+        <ul class="body-list">
+          <li><strong>Integrated Sensing Architecture:</strong> Synchronized UAS profiling with ground flux towers and continuous Doppler LiDAR reliably captures chemical-thermodynamic coupling from 0 to 121 m AGL.</li>
+          <li><strong>Shoreline Regime:</strong> Lake-breeze frontal transitions transport high ozone plumes directly into coastal ground communities, overcoming terrestrial nocturnal depletion.</li>
+          <li><strong>Cropland Budgeting:</strong> Low-altitude transects mapped over multispectral vegetation indexes resolve local scalar gradients necessary to evaluate horizontal advection terms ($u_j \partial c/\partial x_j$).</li>
+          <li><strong>Next Phase:</strong> Scaling this payload to the multi-site FARMSTEAD campaign to evaluate stomatal vs. non-stomatal ozone uptake across mixed crop regimes.</li>
+        </ul>
+      </section>
+
+      <!-- Section 8: References -->
+      <section class="section-card" id="sec-references">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <h2 class="section-title">References</h2>
+        </div>
+
+        <div class="ref-list">
+          <div class="ref-item">
+            <span class="num">[1]</span>
+            <div>Stull, R. B. (1988), <em>An Introduction to Boundary Layer Meteorology</em>, Kluwer Academic Publishers.</div>
+          </div>
+          <div class="ref-item">
+            <span class="num">[2]</span>
+            <div>Chen, Q., et al. (2019), Vertical Characteristics of Winter Ozone Distribution in Shanghai Based on Hexacopter UAV, <em>Sustainability</em>, 11(24), 7026.</div>
+          </div>
+          <div class="ref-item">
+            <span class="num">[3]</span>
+            <div>Fang, Z., et al. (2026), Analysis of Vertical Structural Characteristics of a Spring Ozone Episode, <em>JGR Atmospheres</em>, 131(10).</div>
+          </div>
+          <div class="ref-item">
+            <span class="num">[4]</span>
+            <div>Womack, C. C., et al. (2022), A lightweight broadband cavity-enhanced spectrometer for NO2 on uncrewed aerial vehicles, <em>Atmos. Meas. Tech.</em>, 15, 6643–6652.</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="poster-footer">
+    <div>
+      <strong>Purdue University · AirCheM Laboratory</strong> | SkyFlux UAV Atmospheric Sensing Platform
+    </div>
+    <div class="footer-support">
+      <span>Supported by the National Science Foundation</span>
+      <span>Grant #2432794 &amp; #2534787</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Interactive Lightbox Modal for High-Resolution Figures -->
+<div class="modal-overlay" id="figureModal" role="dialog" aria-modal="true">
+  <div class="modal-content-wrap">
+    <button class="modal-close-btn" id="modalCloseBtn">Close [ESC]</button>
+    <div id="modalTarget"></div>
+  </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+<script>
+  // 1. Initialize Map
+  const mapContainer = document.getElementById('poster-leaflet-map');
+  const map = L.map(mapContainer, {
+    center: [41.4898, -87.4006],
+    zoom: 6.8,
+    zoomControl: true,
+    attributionControl: false
+  });
+
+  const cartoUrl = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+  const baseTileLayer = L.tileLayer(cartoUrl, {
+    subdomains: 'abcd',
+    maxZoom: 19
+  }).addTo(map);
+
+  baseTileLayer.on('tileerror', function () {
+    map.removeLayer(baseTileLayer);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19
+    }).addTo(map);
+  });
+
+  function createStar(fillColor) {
+    const svg = `
+      <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"
+          fill="${fillColor}" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+      </svg>`;
+    return L.divIcon({
+      html: svg,
+      className: 'poster-star-marker',
+      iconSize: [24, 24],
+      iconAnchor: [12, 12]
+    });
+  }
+
+  const sites = [
+    { name: 'Chiwaukee Prairie SNA', sub: 'Kenosha, WI (Shoreline)', coords: [42.504545, -87.809364], color: '#6b21a8' },
+    { name: 'Purdue ACRE', sub: 'West Lafayette, IN (Ag)', coords: [40.475148, -86.991873], color: '#d97706' }
+  ];
+
+  const latLngs = [];
+  sites.forEach(s => {
+    latLngs.push(s.coords);
+    const marker = L.marker(s.coords, { icon: createStar(s.color) }).addTo(map);
+    marker.bindTooltip(`
+      <div class="p-site-title">${s.name}</div>
+      <div class="p-site-sub">${s.sub}</div>
+    `, { permanent: true, direction: 'right', offset: [12, 0], className: 'poster-site-label' });
+  });
+
+  map.fitBounds(latLngs, { paddingTopLeft: [20, 20], paddingBottomRight: [60, 20] });
+
+  // Invalidate map size on window resize
+  window.addEventListener('resize', () => {
+    map.invalidateSize();
+  });
+
+  // 2. Click-to-Expand Modal for Scientific Figures & Schematics
+  const modal = document.getElementById('figureModal');
+  const modalTarget = document.getElementById('modalTarget');
+  const closeBtn = document.getElementById('modalCloseBtn');
+
+  document.querySelectorAll('.figure-img-wrap img, .svg-schematic').forEach(el => {
+    el.style.cursor = 'zoom-in';
+    el.addEventListener('click', () => {
+      modalTarget.innerHTML = '';
+      const clone = el.cloneNode(true);
+      clone.style.cursor = 'default';
+      clone.style.maxHeight = '85vh';
+      clone.style.maxWidth = '90vw';
+      modalTarget.appendChild(clone);
+      modal.classList.add('active');
+    });
+  });
+
+  function closeModal() {
+    modal.classList.remove('active');
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+
+</body>
+</html>
